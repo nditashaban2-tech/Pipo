@@ -328,3 +328,40 @@ var p=document.querySelector('.page');
 if(p)p.style.display='block';
 },2000);
 </script>
+<script>
+var words=[
+["Choose language","Chagua lugha","Londa olulimi"],
+["Enter your name","Andika jina lako","Wandiika erinnya lyo"],
+["Enter your birthday","Andika tarehe ya kuzaliwa","Wandiika olunaku lw'amazaalibwa"],
+["You must be 16 or above","Lazima uwe na miaka 16 au zaidi","Olina okuba n'emyaka 16 oba okusingawo"],
+["What's your gender?","Jinsia yako ni ipi?","Oli musajja oba mukazi?"],
+["NEXT","ENDELEA","GUNDAWO"],
+["Male","Mwanaume","Musajja"],
+["Female","Mwanamke","Mukazi"]
+];
+function setLang(n){
+document.querySelectorAll('h1,h2,h3,p,button,option,label,span,div').forEach(function(e){
+if(e.children.length)return;
+var t=e.textContent.trim();
+words.forEach(function(w){
+if(w.indexOf(t)>-1)e.textContent=w[n];
+});
+});
+}
+document.querySelectorAll('button').forEach(function(b){
+var t=b.textContent.trim();
+if(t=='English')b.onclick=function(){setLang(0)};
+if(t=='Swahili')b.onclick=function(){setLang(1)};
+if(t=='Luganda')b.onclick=function(){setLang(2)};
+if(t=='NEXT'||t=='ENDELEA'||t=='GUNDAWO'){
+b.onclick=function(){
+var pages=document.querySelectorAll('.page');
+var cur=b.closest('.page');
+var i=Array.from(pages).indexOf(cur);
+if(cur)cur.style.display='none';
+if(pages[i+1])pages[i+1].style.display='block';
+window.scrollTo(0,0);
+};
+}
+});
+</script>
