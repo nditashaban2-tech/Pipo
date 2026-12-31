@@ -381,3 +381,16 @@ window.scrollTo(0,0);
 }
 },true);
 </script>
+<script>
+document.addEventListener('click',function(e){
+var t=e.target.textContent.trim();
+if(t=='I AGREE'||t=='CREATE ACCOUNT'||t=='LOG IN'||t=='LOGIN'||t=='CONTINUE'){
+var pages=document.querySelectorAll('.page');
+var cur=e.target.closest('.page');
+var i=Array.from(pages).indexOf(cur);
+if(cur)cur.style.display='none';
+if(pages[i+1])pages[i+1].style.display='block';
+window.scrollTo(0,0);
+}
+},true);
+</script>
