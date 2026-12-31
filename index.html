@@ -8,16 +8,34 @@ body{margin:0;font-family:Arial;background:#0b3d2e;color:white;text-align:center
 h1{font-size:64px;margin:20px 0 5px;color:#7CFC9A}
 p{font-size:20px}
 .card{background:white;color:#0b3d2e;border-radius:20px;padding:25px;margin:25px auto;max-width:400px}
-button{background:#16a34a;color:white;border:0;padding:15px 30px;border-radius:30px;font-size:18px}
+input{width:90%;padding:15px;margin:8px 0;border:2px solid #ddd;border-radius:12px;font-size:17px}
+button{background:#16a34a;color:white;border:0;padding:15px 30px;border-radius:30px;font-size:18px;width:95%;margin-top:10px}
 </style>
 </head>
 <body>
 <h1>PIPO 💚</h1>
 <p>Your people. Your place.</p>
-<div class="card">
-<h2>Welcome to PIPO</h2>
-<p>Connect with your people in Uganda 🇺🇬</p>
-<button>Join PIPO</button>
+<div class="card" id="join">
+<h2>Join PIPO 🇺🇬</h2>
+<input id="name" placeholder="Your name">
+<input id="phone" placeholder="Phone number e.g. 07...">
+<button onclick="join()">Join PIPO</button>
 </div>
+<div class="card" id="welcome" style="display:none">
+<h2 id="hello"></h2>
+<p>Welcome to your people 💚</p>
+</div>
+<script>
+function join(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+if(n==''||p==''){alert('Type name and phone');return}
+localStorage.setItem('pipo_name',n);
+localStorage.setItem('pipo_phone',p);
+document.getElementById('join').style.display='none';
+document.getElementById('welcome').style.display='block';
+document.getElementById('hello').innerText='Hello '+n+' 👑';
+}
+</script>
 </body>
 </html>
