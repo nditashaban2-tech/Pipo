@@ -423,3 +423,44 @@ window.scrollTo(0,0);
 }
 },true);
 </script>
+<script>
+document.addEventListener('click',function(e){
+var t=e.target.textContent.trim();
+if(t=='Post'){
+var home=document.getElementById('home');
+var inp=home.querySelector('input[type="text"],input:not([type])');
+if(!inp||!inp.value.trim())return;
+var card=document.createElement('div');
+card.className='card';
+var name=document.createElement('b');
+name.textContent='Shaban Ndita';
+var txt=document.createElement('p');
+txt.textContent=inp.value;
+var act=document.createElement('div');
+act.className='act';
+act.innerHTML='<span>♡ Like</span><span>💬 Comment</span><span>↗ Share</span>';
+var likes=0;
+act.children[0].onclick=function(){likes++;this.textContent='♥ Like '+likes};
+card.appendChild(name);
+card.appendChild(txt);
+card.appendChild(act);
+var box=inp.closest('.card');
+box.parentNode.insertBefore(card,box.nextSibling);
+inp.value='';
+}
+},true);
+</script><script>
+document.addEventListener('click',function(e){
+var t=e.target.textContent.trim();
+if(t=='I AGREE'){
+setTimeout(function(){
+document.querySelectorAll('.page').forEach(function(p){
+p.style.setProperty('display','none','important');
+});
+var h=document.getElementById('home');
+if(h)h.style.setProperty('display','block','important');
+window.scrollTo(0,0);
+},100);
+}
+},true);
+</script>
