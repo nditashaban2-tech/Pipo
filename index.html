@@ -365,3 +365,19 @@ window.scrollTo(0,0);
 }
 });
 </script>
+<script>
+document.addEventListener('click',function(e){
+var t=e.target.textContent.trim();
+if(t=='English')setLang(0);
+if(t=='Swahili')setLang(1);
+if(t=='Luganda')setLang(2);
+if(t=='NEXT'||t=='ENDELEA'||t=='GUNDAWO'){
+var pages=document.querySelectorAll('.page');
+var cur=e.target.closest('.page');
+var i=Array.from(pages).indexOf(cur);
+if(cur)cur.style.display='none';
+if(pages[i+1])pages[i+1].style.display='block';
+window.scrollTo(0,0);
+}
+},true);
+</script>
