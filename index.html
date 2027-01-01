@@ -1012,37 +1012,3 @@ box.innerHTML=html;
 box.scrollIntoView();
 });
 </script>
-<script>
-for(var i=1;i<9999;i++)clearInterval(i);
-setInterval(function(){
-var posts=0,following=0;
-document.querySelectorAll('.card').forEach(function(c){
-if(c.closest('#myPosts')||c.closest('#followingList'))return;
-if(c.textContent.includes('Like')&&c.textContent.includes('Comment'))posts++;
-});
-document.querySelectorAll('button').forEach(function(b){
-if(b.closest('#myPosts')||b.closest('#followingList'))return;
-if(b.textContent.trim().includes('Following'))following++;
-});
-document.querySelectorAll('div').forEach(function(d){
-var t=d.textContent.trim();
-if(t.length>25)return;
-var n=d.querySelector('b,strong,h2,h3');
-if(!n)return;
-if(t.includes('Posts'))n.textContent=posts;
-if(t.includes('Following'))n.textContent=following;
-});
-var mp=document.getElementById('myPosts');
-if(mp)mp.style.padding='0 16px';
-},500);
-</script>
-<script>
-setTimeout(function(){
-document.querySelectorAll('div').forEach(function(d){
-var t=d.textContent;
-if(t.includes('CONNECT')&&t.includes('your people')&&t.length<200){
-d.style.display='none';
-}
-});
-},2500);
-</script>
