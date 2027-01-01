@@ -464,3 +464,25 @@ window.scrollTo(0,0);
 }
 },true);
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.trim()!='NEXT')return;
+var p=b.closest('.page');
+if(!p||p.offsetParent===null)return;
+var ok=true;
+p.querySelectorAll('input,select').forEach(function(i){
+var v=i.value.trim();
+if(!v)ok=false;
+if(i.type=='password'&&v.length<6)ok=false;
+if(i.placeholder&&i.placeholder.indexOf('------')>-1&&v!='123456')ok=false;
+if(i.type=='date'&&v){
+var age=(Date.now()-new Date(v))/31557600000;
+if(age<16)ok=false;
+}
+});
+b.style.opacity=ok?'1':'0.4';
+b.style.pointerEvents=ok?'auto':'none';
+});
+},300);
+</script>
