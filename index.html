@@ -522,10 +522,25 @@ var d=document.createElement('div');
 d.className='friend';
 d.innerHTML='<div class="bubbleSmall">'+x[0][0]+'</div><div><b>'+x[0]+'</b><br><small>'+x[1]+'</small></div>';
 var b=document.createElement('button');
-b.textContent='follow';
+b.textContent='add friends';
 b.onclick=function(){this.textContent=this.textContent=='Add Friend'?'Requested ✓':'Add Friend'};
 d.appendChild(b);
 p.appendChild(d);
 });
 },500);
+</script>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.trim()=='Add Friend')b.textContent='Follow';
+if(b.textContent.trim()=='Requested ✓')b.textContent='Following ✓';
+});
+},300);
+document.addEventListener('click',function(e){
+var t=e.target.textContent.trim();
+if(t=='Follow'||t=='Following ✓'){
+e.stopPropagation();
+e.target.textContent=t=='Follow'?'Following ✓':'Follow';
+}
+},true);
 </script>
