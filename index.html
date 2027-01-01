@@ -890,3 +890,24 @@ t.textContent='❤️ 1 Like';
 }
 },true);
 </script>
+<script>
+document.addEventListener('click',function(e){
+var t=e.target;
+if(t.textContent.trim()!='Post')return;
+var file=document.querySelector('input[type=file]');
+if(!file||!file.files[0])return;
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+var caption=document.querySelector('input[placeholder*="mind"]');
+var reader=new FileReader();
+reader.onload=function(){
+var card=document.createElement('div');
+card.className='card';
+card.innerHTML='<h3>Shaban Ndita</h3><p>'+(caption?caption.value:'')+'</p><img src="'+reader.result+'" style="width:100%;border-radius:16px;margin:10px 0"><div><span>🤍 Like</span> &nbsp;&nbsp; <span>💬 Comment</span></div>';
+var composer=file.closest('.card');
+composer.parentNode.insertBefore(card,composer.nextSibling);
+if(caption)caption.value='';
+file.value='';
+};
+reader.readAsDataURL(file.files[0]);
+},true);
+</script>
