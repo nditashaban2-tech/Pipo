@@ -771,3 +771,48 @@ err.textContent='';
 }
 },true);
 </script>
+<script>
+setInterval(function(){
+if(!document.body.innerText.includes('Email or phone number'))return;
+var input=[...document.querySelectorAll('input')].find(function(i){return i.offsetParent!==null});
+if(!input)return;
+var v=input.value.trim();
+var ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^(\+256|256|0)\d{9}$/.test(v.replace(/[\s-]/g,''));
+document.querySelectorAll('button,div,a').forEach(function(x){
+if(x.textContent.trim()=='NEXT'&&x.offsetParent!==null){
+x.style.opacity=ok?'1':'0.4';
+x.style.pointerEvents=ok?'auto':'none';
+}
+});
+input.style.border=ok||!v?'':'2px solid red';
+},200);
+</script><script>
+setInterval(function(){
+function heading(t){
+return [...document.querySelectorAll('h1,h2,h3,p,div')].find(function(x){
+return x.textContent.trim()==t&&x.offsetParent!==null;
+});
+}
+function lock(ok){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.trim()=='NEXT'&&b.offsetParent!==null){
+b.style.opacity=ok?'1':'0.4';
+b.style.pointerEvents=ok?'auto':'none';
+}
+});
+}
+var inputs=[...document.querySelectorAll('input')].filter(function(i){return i.offsetParent!==null});
+if(heading('Enter your name')&&inputs[0]){
+var name=inputs[0].value.trim();
+var ok=/^[A-Za-z ]{3,}$/.test(name);
+inputs[0].style.border=ok||!name?'':'2px solid red';
+lock(ok);
+}
+if(heading('Email or phone number')&&inputs[0]){
+var v=inputs[0].value.trim();
+var ok2=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^(\+256|256|0)\d{9}$/.test(v.replace(/[\s-]/g,''));
+inputs[0].style.border=ok2||!v?'':'2px solid red';
+lock(ok2);
+}
+},200);
+</script>
