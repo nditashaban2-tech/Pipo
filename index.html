@@ -647,3 +647,16 @@ else im.style.display='none';
 }
 },300);
 </script>
+<style>
+#profile>.card:first-child{display:none!important}
+</style>
+<script>
+setInterval(function(){
+document.querySelectorAll('#profile details,#profile summary').forEach(function(x){
+if(x.textContent.indexOf('cover')>-1){
+var d=x.closest('details')||x;
+d.style.display='none';
+}
+});
+},300);
+</script>
