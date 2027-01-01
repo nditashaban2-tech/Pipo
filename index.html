@@ -911,3 +911,26 @@ file.value='';
 reader.readAsDataURL(file.files[0]);
 },true);
 </script>
+<script>
+setInterval(function(){
+var posts=0;
+document.querySelectorAll('.card').forEach(function(c){
+if(c.textContent.includes('Like')&&c.textContent.includes('Comment'))posts++;
+});
+var following=0;
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('Following'))following++;
+});
+document.querySelectorAll('*').forEach(function(x){
+if(x.children.length)return;
+if(x.textContent.trim()=='Posts'&&x.parentElement){
+var n=x.parentElement.querySelector('b,strong,h2,h3');
+if(n)n.textContent=posts;
+}
+if(x.textContent.trim()=='Following'&&x.parentElement){
+var n2=x.parentElement.querySelector('b,strong,h2,h3');
+if(n2)n2.textContent=following;
+}
+});
+},500);
+</script>
