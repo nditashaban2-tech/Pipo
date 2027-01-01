@@ -635,3 +635,15 @@ if(b)b.innerHTML='<img src="'+url+'" style="width:110px;height:110px;border-radi
 }
 },true);
 </script>
+<script>
+setInterval(function(){
+var p=document.getElementById('profile');
+if(!p)return;
+var im=p.querySelector('img');
+if(im&&!im.closest('#myName')){
+var box=im.closest('.card');
+if(box)box.style.display='none';
+else im.style.display='none';
+}
+},300);
+</script>
