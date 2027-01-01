@@ -699,3 +699,75 @@ show('Following',names.length?names:['No one yet']);
 };
 },1000);
 </script>
+<script>
+function pipoList(){try{return JSON.parse(localStorage.pipoFollowing||'[]')}catch(e){return[]}}
+document.addEventListener('click',function(e){
+var b=e.target.closest('button');
+if(!b)return;
+var t=b.textContent.trim();
+if(t!='Follow'&&t!='Following ✓')return;
+var c=b.closest('.card');
+if(!c)return;
+var name=c.innerText.split('\n')[0].trim();
+var list=pipoList();
+if(t=='Follow'&&!list.includes(name))list.push(name);
+if(t=='Following ✓')list=list.filter(function(n){return n!=name});
+localStorage.pipoFollowing=JSON.stringify(list);
+},true);
+document.addEventListener('change',function(e){
+if(e.target.type!='file'||!e.target.files[0]||!e.target.closest('#profile'))return;
+var r=new FileReader();
+r.onload=function(){localStorage.pipoPhoto=r.result};
+r.readAsDataURL(e.target.files[0]);
+},true);
+setInterval(function(){
+var list=pipoList();
+document.querySelectorAll('button').forEach(function(b){
+var c=b.closest('.card');
+if(!c)return;
+var name=c.innerText.split('\n')[0].trim();
+if(list.includes(name))b.textContent='Following ✓';
+});
+var s=document.querySelectorAll('#profile .stat b');
+if(s.length>2)s[2].textContent=list.length;
+var bubble=document.querySelector('#myName .bubble');
+if(bubble&&localStorage.pipoPhoto&&!bubble.querySelector('img')){
+bubble.innerHTML='<img src="'+localStorage.pipoPhoto+'" style="width:110px;height:110px;border-radius:50%;object-fit:cover">';
+}
+},500);
+</script><script>
+document.addEventListener('click',function(e){
+var b=e.target.closest('button');
+if(!b||b.textContent.trim()!='NEXT')return;
+if(!document.body.innerText.includes('Email or phone number'))return;
+
+var input=[...document.querySelectorAll('input')].find(function(i){
+return i.offsetParent!==null&&['text','tel','email',''].includes(i.type);
+});
+if(!input)return;
+
+var v=input.value.trim();
+var email=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+var phone=v.replace(/[\s-]/g,'');
+var fullPhone=/^(\+256|256|0)\d{9}$/.test(phone)||/^\+\d{10,15}$/.test(phone);
+
+var err=document.getElementById('pipoContactError');
+if(!err){
+err=document.createElement('p');
+err.id='pipoContactError';
+err.style.cssText='color:red;font-weight:bold;text-align:center';
+input.after(err);
+}
+
+if(!email&&!fullPhone){
+e.preventDefault();
+e.stopImmediatePropagation();
+input.style.border='2px solid red';
+err.textContent='Enter a full email or phone number';
+input.focus();
+}else{
+input.style.border='';
+err.textContent='';
+}
+},true);
+</script>
