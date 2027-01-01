@@ -604,3 +604,34 @@ if(n&&document.querySelector('#myName h2'))document.querySelector('#myName h2').
 }
 },true);
 </script>
+<script>
+setInterval(function(){
+var p=document.getElementById('profile');
+if(!p)return;
+var imgs=p.querySelectorAll('img');
+imgs.forEach(function(im,i){
+if(im.closest('#myName'))return;
+if(i==0){im.style.cssText='width:100%;height:180px;object-fit:cover;display:block;border-radius:16px'}
+else im.style.display='none';
+});
+var s=p.querySelectorAll('.stat b');
+if(s.length>2){
+var f=0;
+document.querySelectorAll('button').forEach(function(b){if(b.textContent.trim()=='Following ✓')f++});
+s[1].textContent=3;
+s[2].textContent=f;
+}
+},500);
+document.addEventListener('change',function(e){
+if(e.target.type!='file'||!e.target.files[0]||!e.target.closest('#profile'))return;
+var url=URL.createObjectURL(e.target.files[0]);
+var box=e.target.closest('details')||e.target.parentNode;
+if(box.textContent.indexOf('cover')>-1){
+var im=document.querySelector('#profile img');
+if(im)im.src=url;
+}else{
+var b=document.querySelector('#myName .bubble');
+if(b)b.innerHTML='<img src="'+url+'" style="width:110px;height:110px;border-radius:50%;object-fit:cover">';
+}
+},true);
+</script>
