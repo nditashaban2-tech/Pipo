@@ -660,3 +660,13 @@ d.style.display='none';
 });
 },300);
 </script>
+<script>
+setInterval(function(){
+var p=document.getElementById('profile');
+if(!p)return;
+p.querySelectorAll('.card').forEach(function(c){c.style.display=''});
+p.querySelectorAll('img').forEach(function(im){
+if(!im.closest('#myName'))im.style.cssText='display:none!important;height:0!important';
+});
+},20);
+</script>
