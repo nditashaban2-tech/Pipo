@@ -543,3 +543,33 @@ p.appendChild(d);
 });
 },500);
 </script>
+<script>
+setInterval(function(){
+var p=document.getElementById('chat');
+if(!p||p.style.display!='block'||p.querySelector('.friend'))return;
+[['Amina N.','Hello 👋'],['Brian O.','Are you in Busia?'],['Grace M.','Welcome to PIPO 💚']].forEach(function(x){
+var d=document.createElement('div');
+d.className='friend';
+d.innerHTML='<div class="bubbleSmall">'+x[0][0]+'</div><div><b>'+x[0]+'</b><br><small>'+x[1]+'</small></div>';
+d.onclick=function(){openRoom(x[0])};
+p.appendChild(d);
+});
+},500);
+function openRoom(name){
+var r=document.createElement('div');
+r.style.cssText='position:fixed;inset:0;background:#eaffea;z-index:20;padding:16px;text-align:left';
+r.innerHTML='<button style="width:auto">← Back</button><h2>'+name+'</h2><div class="card">Hello 👋</div><div id="msgs"></div><div class="create"><input placeholder="Message..."><button>Send</button></div>';
+document.body.appendChild(r);
+r.querySelector('button').onclick=function(){r.remove()};
+var inp=r.querySelector('input');
+r.querySelectorAll('button')[1].onclick=function(){
+if(!inp.value.trim())return;
+var m=document.createElement('div');
+m.className='card';
+m.style.textAlign='right';
+m.textContent=inp.value;
+r.querySelector('#msgs').appendChild(m);
+inp.value='';
+};
+}
+</script>
