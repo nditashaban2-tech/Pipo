@@ -827,3 +827,45 @@ var ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^(\+256|256|0)\d{9}$/.test(v.re
 err.style.display=ok?'none':'block';
 },200);
 </script>
+<script>
+document.addEventListener('click',function(e){
+var t=e.target;
+if(!t.textContent||!t.textContent.includes('Comment'))return;
+var card=t.closest('.card');
+if(!card)return;
+var box=card.querySelector('.pipoCommentBox');
+if(box){box.querySelector('input').focus();return}
+box=document.createElement('div');
+box.className='pipoCommentBox';
+box.style.cssText='display:flex;gap:8px;margin-top:12px';
+box.innerHTML='<input placeholder="Write a comment..." style="flex:1;padding:12px;border-radius:20px;border:1px solid #00a651"><button style="background:#00a651;color:#fff;border:0;border-radius:20px;padding:0 18px;font-weight:bold">Send</button>';
+card.appendChild(box);
+var input=box.querySelector('input');
+input.focus();
+box.querySelector('button').onclick=function(){
+if(!input.value.trim())return;
+var c=document.createElement('p');
+c.textContent='💬 '+input.value.trim();
+c.style.cssText='background:#eafff1;padding:10px;border-radius:12px';
+card.appendChild(c);
+input.value='';
+};
+});
+</script><script>
+setInterval(function(){
+document.querySelectorAll('button,span,div').forEach(function(x){
+if(x.children.length==0&&x.textContent.trim().includes('Share'))x.style.display='none';
+});
+},300);
+document.addEventListener('click',function(e){
+var t=e.target;
+if(!t.textContent||!t.textContent.includes('Like'))return;
+if(t.dataset.liked){
+t.dataset.liked='';
+t.textContent='🤍 Like';
+}else{
+t.dataset.liked='1';
+t.textContent='❤️ 1 Like';
+}
+},true);
+</script>
