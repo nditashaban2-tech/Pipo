@@ -674,3 +674,28 @@ if(!im.closest('#myName'))im.style.cssText='display:none!important;height:0!impo
 #profile>.card:first-child{display:block!important}
 #profile img:not(#myName img){display:none!important}
 </style>
+<style>
+#myName .bubble{padding:0!important;background:none!important;overflow:hidden!important}
+#myName .bubble img{display:block!important}
+</style><script>
+setTimeout(function(){
+var s=document.querySelectorAll('#profile .stat');
+function show(t,list){
+var d=document.createElement('div');
+d.style.cssText='position:fixed;inset:0;background:#0008;z-index:99;display:flex;align-items:center;justify-content:center';
+d.innerHTML='<div style="background:#fff;width:85%;max-height:70%;overflow:auto;border-radius:16px;padding:20px"><h3>'+t+'</h3>'+list.map(function(n){return '<p>👤 '+n+'</p>'}).join('')+'<button onclick="this.closest(\'div\').parentNode.remove()" style="width:100%;padding:12px;background:#00a651;color:#fff;border:0;border-radius:10px">Close</button></div>';
+document.body.appendChild(d);
+}
+if(s[1])s[1].onclick=function(){show('Followers',['Amina','Brian','Grace'])};
+if(s[2])s[2].onclick=function(){
+var names=[];
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.trim()=='Following ✓'){
+var c=b.closest('.card');
+if(c)names.push(c.innerText.split('\n')[0]);
+}
+});
+show('Following',names.length?names:['No one yet']);
+};
+},1000);
+</script>
