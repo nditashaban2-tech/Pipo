@@ -513,3 +513,19 @@ window.scrollTo(0,0);
 });
 })();
 </script>
+<script>
+setInterval(function(){
+var p=document.getElementById('people');
+if(!p||p.style.display!='block'||p.querySelector('.friend'))return;
+[['Amina N.','Busia • 1 km'],['Brian O.','Busia • 2 km'],['Grace M.','Tororo • 5 km']].forEach(function(x){
+var d=document.createElement('div');
+d.className='friend';
+d.innerHTML='<div class="bubbleSmall">'+x[0][0]+'</div><div><b>'+x[0]+'</b><br><small>'+x[1]+'</small></div>';
+var b=document.createElement('button');
+b.textContent='Add Friend';
+b.onclick=function(){this.textContent=this.textContent=='Add Friend'?'Requested ✓':'Add Friend'};
+d.appendChild(b);
+p.appendChild(d);
+});
+},500);
+</script>
