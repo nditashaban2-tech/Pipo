@@ -486,3 +486,30 @@ b.style.pointerEvents=ok?'auto':'none';
 });
 },300);
 </script>
+<script>
+(function(){
+var nav=document.createElement('div');
+nav.className='bottom';
+nav.style.display='none';
+nav.innerHTML='<div data-p="home"><b>🏠</b>Home</div><div data-p="people"><b>👥</b>People</div><div data-p="chat"><b>💬</b>Chat</div><div data-p="notifications"><b>🔔</b>Alerts</div><div data-p="profile"><b>👤</b>Profile</div>';
+document.body.appendChild(nav);
+setInterval(function(){
+var h=document.getElementById('home');
+if(h&&h.style.display=='block')nav.style.display='flex';
+},500);
+nav.addEventListener('click',function(e){
+var d=e.target.closest('div[data-p]');
+if(!d)return;
+var id=d.dataset.p;
+['home','people','chat','notifications','profile','settings','searchPage'].forEach(function(x){
+var el=document.getElementById(x);
+if(el)el.style.setProperty('display',x==id?'block':'none','important');
+});
+if(!document.getElementById(id)){
+document.getElementById('home').style.setProperty('display','block','important');
+alert(id+' page coming next');
+}
+window.scrollTo(0,0);
+});
+})();
+</script>
