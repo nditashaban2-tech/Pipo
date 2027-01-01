@@ -869,3 +869,24 @@ t.textContent='❤️ 1 Like';
 }
 },true);
 </script>
+<style>
+.pipoCommentBox{direction:ltr!important}
+.pipoCommentBox input{width:68%!important;flex:none!important;direction:ltr!important;text-align:left!important}
+.pipoCommentBox button{width:28%!important;flex:none!important}
+</style>
+<script>
+document.addEventListener('click',function(e){
+var t=e.target;
+if(!t.textContent||!t.textContent.includes('Like'))return;
+e.preventDefault();
+e.stopPropagation();
+e.stopImmediatePropagation();
+if(t.dataset.liked2){
+t.dataset.liked2='';
+t.textContent='🤍 Like';
+}else{
+t.dataset.liked2='1';
+t.textContent='❤️ 1 Like';
+}
+},true);
+</script>
