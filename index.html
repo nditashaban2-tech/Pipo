@@ -934,3 +934,22 @@ if(n2)n2.textContent=following;
 });
 },500);
 </script>
+<script>
+setInterval(function(){
+var posts=0,following=0;
+document.querySelectorAll('.card').forEach(function(c){
+if(c.textContent.includes('Like')&&c.textContent.includes('Comment'))posts++;
+});
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('Following'))following++;
+});
+document.querySelectorAll('div').forEach(function(d){
+var t=d.textContent.trim();
+if(t.length>25)return;
+var n=d.querySelector('b,strong,h2,h3');
+if(!n)return;
+if(t.includes('Posts'))n.textContent=posts;
+if(t.includes('Following'))n.textContent=following;
+});
+},500);
+</script>
