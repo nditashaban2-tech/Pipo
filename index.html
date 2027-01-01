@@ -585,3 +585,22 @@ p.appendChild(d);
 });
 },500);
 </script>
+<script>
+setInterval(function(){
+var p=document.getElementById('profile');
+if(!p||p.style.display!='block'||document.getElementById('myName'))return;
+var n=(document.getElementById('fullName')||{}).value||'Shaban Ndita';
+var d=document.createElement('div');
+d.id='myName';
+d.style.cssText='text-align:center;padding:10px';
+d.innerHTML='<div class="bubble" style="width:110px;height:110px;line-height:110px;font-size:65px;margin:auto">'+n[0].toUpperCase()+'</div><h2>'+n+'</h2><p>📍 Busia, Uganda</p><p>Your people, your place 💚</p>';
+var s=p.querySelector('.stat');
+if(s)s.parentNode.insertBefore(d,s);
+},500);
+document.addEventListener('click',function(e){
+if(e.target.textContent.trim()=='Edit profile'){
+var n=prompt('Enter your name');
+if(n&&document.querySelector('#myName h2'))document.querySelector('#myName h2').textContent=n;
+}
+},true);
+</script>
