@@ -816,3 +816,14 @@ lock(ok2);
 }
 },200);
 </script>
+<script>
+setInterval(function(){
+var err=document.getElementById('pipoContactError');
+if(!err)return;
+var input=[...document.querySelectorAll('input')].find(function(i){return i.offsetParent!==null});
+if(!input)return;
+var v=input.value.trim();
+var ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^(\+256|256|0)\d{9}$/.test(v.replace(/[\s-]/g,''));
+err.style.display=ok?'none':'block';
+},200);
+</script>
