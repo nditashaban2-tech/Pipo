@@ -953,3 +953,62 @@ if(t.includes('Following'))n.textContent=following;
 });
 },500);
 </script>
+<script>
+setInterval(function(){
+var edit=null;
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('Edit profile'))edit=b;
+});
+if(!edit||!edit.offsetParent)return;
+var profileCard=edit.closest('.card');
+var box=document.getElementById('myPosts');
+if(!box){
+box=document.createElement('div');
+box.id='myPosts';
+profileCard.parentNode.insertBefore(box,profileCard.nextSibling);
+}
+var html='<h3 style="color:#008a3d;margin:16px">My Posts</h3>';
+document.querySelectorAll('.card').forEach(function(c){
+if(c==profileCard||box.contains(c))return;
+if(c.textContent.includes('Like')&&c.textContent.includes('Comment')){
+var clone=c.cloneNode(true);
+var cb=clone.querySelector('.pipoCommentBox');
+if(cb)cb.remove();
+html+=clone.outerHTML;
+}
+});
+if(box.innerHTML!=html)box.innerHTML=html;
+},800);
+</script><script>
+document.addEventListener('click',function(e){
+var d=e.target.closest('div');
+if(!d)return;
+var t=d.textContent.trim();
+if(t.length>25||!t.includes('Following'))return;
+var edit=null;
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('Edit profile'))edit=b;
+});
+if(!edit)return;
+var box=document.getElementById('followingList');
+if(!box){
+box=document.createElement('div');
+box.id='followingList';
+box.className='card';
+var pc=edit.closest('.card');
+pc.parentNode.insertBefore(box,pc.nextSibling);
+}
+var html='<h3 style="color:#008a3d">Following</h3>';
+var found=0;
+document.querySelectorAll('button').forEach(function(b){
+if(!b.textContent.includes('Following'))return;
+var card=b.closest('.card');
+if(!card)return;
+var name=card.querySelector('h3,h2,b');
+if(name){html+='<p>👤 <b>'+name.textContent+'</b></p>';found++;}
+});
+if(!found)html+='<p>You are not following anyone yet</p>';
+box.innerHTML=html;
+box.scrollIntoView();
+});
+</script>
