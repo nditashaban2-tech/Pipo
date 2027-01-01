@@ -573,3 +573,15 @@ inp.value='';
 };
 }
 </script>
+<script>
+setInterval(function(){
+var p=document.getElementById('notifications');
+if(!p||p.style.display!='block'||p.querySelector('.card'))return;
+[['Amina N.','started following you 👥'],['Brian O.','liked your post ♥'],['Grace M.','sent you a message 💬'],['PIPO','Welcome to PIPO 💚 Your people, your place']].forEach(function(x){
+var d=document.createElement('div');
+d.className='card';
+d.innerHTML='<b>'+x[0]+'</b><p>'+x[1]+'</p><small>Just now</small>';
+p.appendChild(d);
+});
+},500);
+</script>
