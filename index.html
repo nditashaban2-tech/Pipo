@@ -6,12 +6,10 @@
 *{box-sizing:border-box;font-family:Arial;margin:0}
 body{background:#dff5df}
 #splash{position:fixed;inset:0;background:linear-gradient(#eaffea,#8fe388);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99}
-.logo{width:130px;height:130px;border-radius:35px;background:#087f23;color:white;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:bold}
 .bar{width:180px;height:10px;background:white;border-radius:20px;margin-top:30px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#087f23;animation:load 5s linear forwards}
 @keyframes load{to{width:100%}}
 header{position:sticky;top:0;background:#087f23;color:white;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-.mini{background:white;color:#087f23;padding:8px 12px;border-radius:12px;font-weight:bold}
 .icons button{font-size:24px;background:none;border:0;margin-left:10px}
 .tabs{display:flex;background:white}
 .tabs button{flex:1;padding:14px;border:0;background:white;font-size:17px}
@@ -41,12 +39,14 @@ nav span{display:block;font-size:27px}
 #preview img{width:70px;height:70px;object-fit:cover;border-radius:10px;margin:5px}
 </style></head><body>
 
-<div id="splash"><div class="logo">PIPO</div>
+<div id="splash">
+<img src="https://github.com/pipouganda.png" style="width:240px;height:240px;border-radius:50%;object-fit:cover">
 <h2 style="color:#065f1a;margin-top:18px">your people, your place</h2>
 <div class="bar"><i></i></div></div>
 
-<header><div class="row" style="margin:0"><div class="mini">PIPO</div>
-<small>your people<br>your place</small></div>
+<header><div class="row" style="margin:0">
+<img src="https://github.com/pipouganda.png" style="width:48px;height:48px;border-radius:50%">
+<small><b>PIPO</b><br>your people, your place</small></div>
 <div class="icons">
 <button onclick="searchPipo()">🔍</button>
 <button onclick="alert('🔔 No new notifications')">🔔</button>
@@ -56,7 +56,6 @@ nav span{display:block;font-size:27px}
 <section id="homePage" class="page show">
 <div class="tabs"><button id="foryou" class="on" onclick="tab(0)">For you</button>
 <button id="followingTab" onclick="tab(1)">Following</button></div><br>
-
 <div class="card"><b>NDITA SHABAN</b>
 <textarea id="write" placeholder="Write something... ✍️"></textarea>
 <div id="preview"></div>
@@ -65,14 +64,10 @@ nav span{display:block;font-size:27px}
 <input id="gallery" type="file" accept="image/*" multiple hidden></label>
 <button class="green" onclick="postNow()">POST ➤</button></div>
 <small>Photo is a must. 1 to 4 photos. No video.</small></div>
-
 <div id="posts"></div></section>
 
 <section id="pipoPage" class="page"><h2>👥 PIPO</h2><br><div id="people"></div></section>
-
-<section id="chatPage" class="page"><h2>💬 CHAT</h2><br><div id="chats"></div>
-<div id="thread"></div></section>
-
+<section id="chatPage" class="page"><h2>💬 CHAT</h2><br><div id="chats"></div><div id="thread"></div></section>
 <section id="profilePage" class="page"><div class="card" style="text-align:center">
 <div class="avatar" style="margin:auto;width:90px;height:90px;font-size:40px">N</div>
 <h2 id="myName">NDITA SHABAN</h2><p>your people, your place</p><br>
@@ -81,7 +76,7 @@ nav span{display:block;font-size:27px}
 </main>
 
 <nav>
-<button onclick="page('homePage')"> <span>🏠</span>HOME</button>
+<button onclick="page('homePage')"><span>🏠</span>HOME</button>
 <button onclick="page('pipoPage')"><span>👥</span>PIPO</button>
 <button onclick="page('chatPage')"><span>💬</span>CHAT</button>
 <button onclick="page('profilePage')"><span>👤</span>PROFILE</button>
@@ -92,84 +87,25 @@ setTimeout(()=>splash.style.display='none',5000);
 let me='NDITA SHABAN',followed=new Set(),chosen=[],onlyFollowing=false;
 let posts=[
 {name:'AMINA NAKATO',text:'Our market today 💚',imgs:['https://picsum.photos/seed/pipo1/700/500'],likes:12,liked:false,comments:['Nice 💚'],myComments:0},
-{name:'JOHN MUGISHA',text:'',imgs:['https://picsum.photos/seed/pipo2/700/500','https://picsum.photos/seed/pipo3/700/500'],likes:8,liked:false,comments:[],myComments:0}
-];
+{name:'JOHN MUGISHA',text:'',imgs:['https://picsum.photos/seed/pipo2/700/500','https://picsum.photos/seed/pipo3/700/500'],likes:8,liked:false,comments:[],myComments:0}];
 let people=['AMINA NAKATO','JOHN MUGISHA','SARAH NAMONO','PETER SSEMAKULA'];
-
-function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-document.getElementById(id).classList.add('show');window.scrollTo(0,0);drawPeople();drawChats();drawProfile()}
-function tab(x){onlyFollowing=x==1;foryou.classList.toggle('on',x==0);
-followingTab.classList.toggle('on',x==1);drawPosts()}
-
-gallery.onchange=e=>{chosen=[...e.target.files].slice(0,4);
-if(e.target.files.length>4)alert('Only 4 photos maximum');
-preview.innerHTML=chosen.map(f=>`<img src="${URL.createObjectURL(f)}">`).join('')};
-
-function postNow(){if(!chosen.length)return alert('🖼️ Add photo first. Writing only is not allowed');
-posts.unshift({name:me,text:write.value,imgs:chosen.map(f=>URL.createObjectURL(f)),
-likes:0,liked:false,comments:[],myComments:0});
-write.value='';chosen=[];preview.innerHTML='';drawPosts()}
-
-function drawPosts(){let list=posts.filter(p=>!onlyFollowing||followed.has(p.name));
-document.getElementById('posts').innerHTML=list.length?list.map(p=>{
-let i=posts.indexOf(p);return `<div class="card">
-<div class="row" style="margin:0"><div class="avatar" onclick="viewProfile('${p.name}')">${p.name[0]}</div>
-<div class="name" onclick="viewProfile('${p.name}')">${p.name}</div>
-<button class="dots" onclick="menu${i}.style.display=menu${i}.style.display=='block'?'none':'block'">⋮</button></div>
-<div class="menu" id="menu${i}">
-<button onclick="alert('🚩 Reported. Thank you')">🚩 Report</button>
-<button onclick="downloadImg('${p.imgs[0]}')">⬇️ Download image</button>
-${p.name==me?`<button onclick="delPost(${i})">🗑️ Delete my post</button>`:''}</div>
-<p style="margin-top:10px">${p.text}</p>
-<div class="photos ${p.imgs.length==1?'one':''}">${p.imgs.map(s=>`<img src="${s}">`).join('')}</div>
-<div class="actions">
-<button onclick="likePost(${i})">${p.liked?'❤️':'🤍'} ${p.likes}</button>
-<button>💬 ${p.comments.length}</button></div>
-${p.comments.map(c=>`<p style="margin-top:7px">💬 ${c}</p>`).join('')}
-<div class="row"><input id="c${i}" placeholder="Comment...">
-<button class="green" onclick="commentPost(${i})">➤</button></div></div>`}).join('')
-:'<div class="card">👥 Follow people in PIPO first</div>'}
-
-function likePost(i){if(posts[i].liked)return alert('You liked already ❤️');
-posts[i].liked=true;posts[i].likes++;drawPosts()}
-function commentPost(i){let v=document.getElementById('c'+i).value.trim();if(!v)return;
-if(posts[i].myComments>=4)return alert('Only 4 comments on this post');
-posts[i].myComments++;posts[i].comments.push(me+': '+v);drawPosts()}
+function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');window.scrollTo(0,0);drawPeople();drawChats();drawProfile()}
+function tab(x){onlyFollowing=x==1;foryou.classList.toggle('on',x==0);followingTab.classList.toggle('on',x==1);drawPosts()}
+gallery.onchange=e=>{chosen=[...e.target.files].slice(0,4);if(e.target.files.length>4)alert('Only 4 photos maximum');preview.innerHTML=chosen.map(f=>`<img src="${URL.createObjectURL(f)}">`).join('')};
+function postNow(){if(!chosen.length)return alert('🖼️ Add photo first');posts.unshift({name:me,text:write.value,imgs:chosen.map(f=>URL.createObjectURL(f)),likes:0,liked:false,comments:[],myComments:0});write.value='';chosen=[];preview.innerHTML='';drawPosts()}
+function drawPosts(){let list=posts.filter(p=>!onlyFollowing||followed.has(p.name));document.getElementById('posts').innerHTML=list.length?list.map(p=>{let i=posts.indexOf(p);return `<div class="card"><div class="row" style="margin:0"><div class="avatar" onclick="viewProfile('${p.name}')">${p.name[0]}</div><div class="name" onclick="viewProfile('${p.name}')">${p.name}</div><button class="dots" onclick="menu${i}.style.display=menu${i}.style.display=='block'?'none':'block'">⋮</button></div><div class="menu" id="menu${i}"><button onclick="alert('🚩 Reported')">🚩 Report</button><button onclick="downloadImg('${p.imgs[0]}')">⬇️ Download image</button>${p.name==me?`<button onclick="delPost(${i})">🗑️ Delete my post</button>`:''}</div><p style="margin-top:10px">${p.text}</p><div class="photos ${p.imgs.length==1?'one':''}">${p.imgs.map(s=>`<img src="${s}">`).join('')}</div><div class="actions"><button onclick="likePost(${i})">${p.liked?'❤️':'🤍'} ${p.likes}</button><button>💬 ${p.comments.length}</button></div>${p.comments.map(c=>`<p style="margin-top:7px">💬 ${c}</p>`).join('')}<div class="row"><input id="c${i}" placeholder="Comment..."><button class="green" onclick="commentPost(${i})">➤</button></div></div>`}).join(''):'<div class="card">👥 Follow people in PIPO first</div>'}
+function likePost(i){if(posts[i].liked)return alert('You liked already ❤️');posts[i].liked=true;posts[i].likes++;drawPosts()}
+function commentPost(i){let v=document.getElementById('c'+i).value.trim();if(!v)return;if(posts[i].myComments>=4)return alert('Only 4 comments');posts[i].myComments++;posts[i].comments.push(me+': '+v);drawPosts()}
 function delPost(i){if(confirm('Delete this post?')){posts.splice(i,1);drawPosts()}}
 function downloadImg(s){let a=document.createElement('a');a.href=s;a.download='pipo.jpg';a.click()}
-
-function drawPeople(){peopleBox()}
-function peopleBox(){document.getElementById('people').innerHTML=people.map(n=>`
-<div class="card"><div class="row" style="margin:0">
-<div class="avatar" onclick="viewProfile('${n}')">${n[0]}</div>
-<div class="name" onclick="viewProfile('${n}')">${n}<div class="online">● online</div></div>
-<button class="green" style="margin-left:auto" onclick="follow('${n}')">
-${followed.has(n)?'Following ✓':'Follow +'}</button></div></div>`).join('')}
-function follow(n){followed.has(n)?followed.delete(n):followed.add(n);peopleBox();drawPosts()}
-function viewProfile(n){alert('👤 '+n+'\nProfile page coming');}
-
-function drawChats(){document.getElementById('chats').innerHTML=people.map(n=>`
-<div class="card" onclick="openChat('${n}')"><div class="row" style="margin:0">
-<div class="avatar">${n[0]}</div><div><b>${n}</b><div class="online">● online</div></div>
-<span style="margin-left:auto;font-size:25px">💬</span></div></div>`).join('')}
-function openChat(n){thread.innerHTML=`<div class="card"><b onclick="viewProfile('${n}')">👤 ${n}</b>
-<span class="online"> ● online</span><div id="msgs"><div class="msg">Hello 👋</div></div>
-<div class="row"><input id="chatText" placeholder="Message...">
-<button class="green" onclick="sendMsg()">➤</button></div></div>`;
-thread.scrollIntoView()}
-function sendMsg(){if(!chatText.value.trim())return;
-msgs.innerHTML+=`<div class="msg mine">${chatText.value}</div>`;chatText.value=''}
-
-function drawProfile(){counts.textContent=posts.filter(p=>p.name==me).length+
-' posts   •   '+followed.size+' following';
-myPosts.innerHTML=posts.filter(p=>p.name==me).map(p=>
-`<div class="card"><p>${p.text}</p><div class="photos ${p.imgs.length==1?'one':''}">
-${p.imgs.map(s=>`<img src="${s}">`).join('')}</div></div>`).join('')}
-function searchPipo(){let q=prompt('🔍 Search person');if(!q)return;
-let f=people.find(n=>n.toLowerCase().includes(q.toLowerCase()));
-alert(f?'👤 '+f:'Not found')}
-function settings(){let n=prompt('⚙️ Your name\nALL CAPITAL or all small, no mixing',me);if(!n)return;
-if(n!==n.toUpperCase()&&n!==n.toLowerCase())return alert('No mixing capital and small letters');
-me=n;myName.textContent=n;alert('Saved ✓')}
+function drawPeople(){document.getElementById('people').innerHTML=people.map(n=>`<div class="card"><div class="row" style="margin:0"><div class="avatar" onclick="viewProfile('${n}')">${n[0]}</div><div class="name" onclick="viewProfile('${n}')">${n}<div class="online">● online</div></div><button class="green" style="margin-left:auto" onclick="follow('${n}')">${followed.has(n)?'Following ✓':'Follow +'}</button></div></div>`).join('')}
+function follow(n){followed.has(n)?followed.delete(n):followed.add(n);drawPeople();drawPosts()}
+function viewProfile(n){alert('👤 '+n+'\nProfile page coming')}
+function drawChats(){document.getElementById('chats').innerHTML=people.map(n=>`<div class="card" onclick="openChat('${n}')"><div class="row" style="margin:0"><div class="avatar">${n[0]}</div><div><b>${n}</b><div class="online">● online</div></div><span style="margin-left:auto;font-size:25px">💬</span></div></div>`).join('')}
+function openChat(n){thread.innerHTML=`<div class="card"><b>👤 ${n}</b><span class="online"> ● online</span><div id="msgs"><div class="msg">Hello 👋</div></div><div class="row"><input id="chatText" placeholder="Message..."><button class="green" onclick="sendMsg()">➤</button></div></div>`;thread.scrollIntoView()}
+function sendMsg(){if(!chatText.value.trim())return;msgs.innerHTML+=`<div class="msg mine">${chatText.value}</div>`;chatText.value=''}
+function drawProfile(){counts.textContent=posts.filter(p=>p.name==me).length+' posts • '+followed.size+' following';myPosts.innerHTML=posts.filter(p=>p.name==me).map(p=>`<div class="card"><p>${p.text}</p><div class="photos ${p.imgs.length==1?'one':''}">${p.imgs.map(s=>`<img src="${s}">`).join('')}</div></div>`).join('')}
+function searchPipo(){let q=prompt('🔍 Search person');if(!q)return;let f=people.find(n=>n.toLowerCase().includes(q.toLowerCase()));alert(f?'👤 '+f:'Not found')}
+function settings(){let n=prompt('⚙️ Your name ALL CAPITAL or all small',me);if(!n)return;if(n!==n.toUpperCase()&&n!==n.toLowerCase())return alert('No mixing');me=n;myName.textContent=n;alert('Saved ✓')}
 drawPosts();
 </script></body></html>
