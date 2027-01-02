@@ -1,1014 +1,175 @@
-‎<!DOCTYPE html>
-‎<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-‎<style>
-‎body{background:#eaffea;font-family:Arial;margin:0;text-align:center;color:#063}
-‎h1{color:#006b35;font-size:58px;margin:6px;letter-spacing:3px}h2{color:#006b35}
-‎.page{display:none;padding:20px 14px}
-‎button{background:#006b35;color:#fff;padding:15px;border:0;border-radius:30px;width:88%;margin:9px;font-weight:bold;font-size:16px}
-‎.white{background:#fff;color:#006b35;border:2px solid #006b35}
-‎input,select{width:88%;padding:15px;margin:7px;border:1px solid #b9dfc2;border-radius:14px;box-sizing:border-box;font-size:16px;background:#fff}
-‎#splash{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#eaffea,#d8ffd8)}
-‎.bubble{width:170px;height:170px;border-radius:50% 50% 50% 18px;background:linear-gradient(135deg,#006b35,#00a651 45%,#b6d900 80%,#ffe600);color:#fff;font-size:105px;font-weight:900;line-height:170px;box-shadow:0 8px 25px #b9dfc2}
-‎.bubbleSmall{width:46px;height:46px;border-radius:50% 50% 50% 8px;background:linear-gradient(135deg,#006b35,#00a651 45%,#b6d900 80%,#ffe600);color:#fff;font-size:30px;font-weight:900;line-height:46px;text-align:center}
-‎.tag{font-size:21px;color:#006b35}.connect{letter-spacing:3px;font-weight:bold;color:#006b35;margin-top:28px}
-‎.lang{width:28%;background:#fff;color:#006b35;border:2px solid #00a651}.lang.on{background:#006b35;color:#fff}
-‎.err{color:red;font-weight:bold}
-‎#home,#people,#chat,#profile,#otherProfile,#settings,#notifications,#searchPage,#admin{display:none;text-align:left;background:#f2fff4;min-height:100vh;padding-bottom:95px}
-‎#chatRoom{display:none;text-align:left;background:#eaffea;min-height:100vh;padding-bottom:90px}
-‎.top{background:#006b35;color:#fff;padding:11px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
-‎.top b{color:#fff!important}
-‎.tabs{background:#fff;margin:10px;border-radius:18px;display:flex;justify-content:space-around;padding:13px;font-weight:bold;color:#006b35}
-‎.tab.on{border-bottom:3px solid #00c853;color:#000}
-‎.card{background:#fff;margin:12px;padding:14px;border-radius:20px;box-shadow:0 2px 10px #d8ecdd;text-align:left}
-‎.head{display:flex;gap:10px;align-items:center}.head img{width:52px;height:52px;border-radius:50%;object-fit:cover}
-‎.postImg{width:100%;height:260px;object-fit:cover;border-radius:16px}
-‎.act{display:flex;gap:26px;padding-top:12px;font-weight:bold;color:#006b35}
-‎.create{display:flex;gap:8px}.create input{flex:1;margin:0;border-radius:25px}.create button{width:auto;margin:0}
-‎.friend{display:flex;align-items:center;gap:12px;background:#fff;margin:12px;padding:14px;border-radius:20px}
-‎.friend img{width:62px;height:62px;border-radius:50%;object-fit:cover}
-‎.friend button{width:auto;margin:0 0 0 auto;padding:10px 16px}
-‎.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #b9dfc2;display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px;font-size:12px;font-weight:bold;color:#006b35;z-index:9}
-‎.bottom div{text-align:center;color:#006b35}.bottom b{display:block;font-size:26px;color:#00a651}
-‎.bottom .on,.bottom .on b{color:#006b35}
-‎.title{padding:18px 16px 4px;color:#006b35;font-size:28px;font-weight:900}small{color:gray}
-‎summary{color:#006b35;font-weight:bold;margin:14px 0}
-‎.stat{display:flex;gap:10px}.stat div{flex:1;background:#eaffea;border-radius:16px;padding:12px;text-align:center}
-‎.stat b{font-size:24px;color:#006b35}
-‎</style></head><body>
-‎<div id="splash"><div class="bubble">P</div><h1>PIPO</h1>
-‎<div class="tag">your people your place</div><div class="connect">CONNECT • CHAT • BELONG</div><h2>•••</h2></div>
-‎<div id="p2" class="page"><h2 id="tLang">Choose language</h2>
-‎<button class="lang on" onclick="setLang('en',this)">English</button><button class="lang" onclick="setLang('sw',this)">Swahili</button><button class="lang" onclick="setLang('lg',this)">Luganda</button>
-‎<h2 id="tName">Enter your name</h2><input id="fullName" placeholder="Example: NDITA SHABAN">
-‎<h2 id="tBirth">Enter your birthday</h2><input id="birth" type="date"><br><b id="tAge">You must be 16 or above</b>
-‎<h2 id="tGender">What's your gender?</h2>
-‎<select id="gender"><option value="" id="tSelect">Select gender</option><option id="tFemale">Female</option><option id="tMale">Male</option></select>
-‎<p class="err" id="e2"></p><button id="tNext" onclick="go3()">NEXT</button></div>
-‎<div id="p3" class="page"><h2>Create password</h2>
-‎<p>Create a password with 6 to 10 letters or numbers. It should be something others can't guess.</p>
-‎<input id="pass" type="password" maxlength="10" placeholder="Password"><p class="err" id="e3"></p><button onclick="go4()">NEXT</button></div>
-‎<div id="p4" class="page"><h2>Email or phone number</h2>
-‎<p>Where you can be connected. We will send you a verification code via Email, SMS or WhatsApp.</p>
-‎<input id="mobile" placeholder="Email or +256 7..."><p class="err" id="e4"></p>
-‎<button onclick="go5()">NEXT</button><button class="white" onclick="alert('Find my account: enter your email or phone number, we send code to recover.')">Find my account</button></div>
-‎<div id="p5" class="page"><h2>Enter the code with 6 numbers</h2><p id="sent"></p><p><b>Test code: 123456</b></p>
-‎<input id="code" type="tel" maxlength="6" placeholder="------"><p class="err" id="e5"></p><button onclick="go6()">NEXT</button></div>
-‎<div id="p6" class="page"><h2>AGREE TO PIPO'S TERMS</h2>
-‎<p>By tapping I agree you agree to create an account and to PIPO'S TERMS. Learn how we collect, use and share your data in our PRIVACY POLICY.</p>
-‎<p>The PRIVACY POLICY describes the ways we can use the information we collect when you create an account, for example we use this information to provide, personalize and improve our products.</p>
-‎<details><summary>1. Privacy Policy</summary><div class="card"><b>What we collect</b><p>Your name, birthday, gender, email or phone number, photos and posts.</p>
-‎<b>How we use it</b><p>To create your account, protect your account, connect you with your people, personalize and improve PIPO.</p>
-‎<b>Sharing</b><p>We do not sell your personal information.</p></div></details>
-‎<details><summary>2. Learn More</summary><div class="card"><b>About PIPO</b><p>PIPO is Your people, Your place. Only photos, no video.</p>
-‎<b>Why email or phone</b><p>To send your verification code and help you recover your account.</p>
-‎<b>Stay safe</b><p>Never share your password or verification code.</p></div></details>
-‎<details><summary>3. Terms</summary><div class="card"><b>Age</b><p>You must be 16 years or above to use PIPO.</p>
-‎<b>One phone, one account</b><p>Each PIPO account is tied to one phone to keep the community secure and fair. Creating or using multiple accounts is not allowed and may result in suspension for long. Scammers steal our money, they lie to our mothers, sisters, brothers and friends, and pretend to be in our village, district, region and country but they are far away. In PIPO only real people near you. If you are in Mbale you see Mbale people first, real people, your neighbors.</p>
-‎<b>3 reports = block forever</b><p>If your account is reported and reviewed 3 times for violations, it will be permanently blocked. We enforce to protect everyone in the community.</p>
-‎<b>In PIPO no VPN</b><p>No masks, no hiding. If you hide your location you cannot enter using VPN. We want truth, and if you break the rules you are gone.</p></div></details>
-‎<button onclick="agree()">I AGREE</button></div>
-‎<div id="home"><div class="top"><div class="bubbleSmall">P</div><b style="font-size:26px">PIPO</b>
-‎<span onclick="openSearch()" style="margin-left:auto;font-size:24px">🔍</span>
-‎<span onclick="openNotifs()" style="font-size:24px">🔔<sup id="bell"></sup></span>
-‎<span onclick="showPage('settings')" style="font-size:24px">⚙️</span></div>
-‎<div class="tabs"><div class="tab" id="tabFol" onclick="setFeed('fol')">Following</div>
-‎<div class="tab on" id="tabFor" onclick="setFeed('for')">For You</div></div>
-‎<div class="card"><div class="create"><input id="quickPost" placeholder="What's on your mind?"><button onclick="quickAdd()">Post</button></div>
-‎<input type="file" id="postFile" accept="image/*" onchange="previewFile()" style="width:100%"><div id="filePrev"></div></div>
-‎<div id="feed"></div><div class="bottom" id="navHome"></div></div>
-‎‎<div id="people"><div class="top"><div class="bubbleSmall">P</div><b style="font-size:24px">People near you 📍</b><span onclick="openSearch()" style="margin-left:auto;font-size:26px">🔍</span></div>
-‎<div id="peopleList"></div><div class="bottom" id="navPeople"></div></div>
-‎<div id="chat"><div class="title">Chat 💬</div><div id="chatList"></div><div class="bottom" id="navChat"></div></div>
-‎<div id="chatRoom"><div class="top"><span onclick="showPage('chat')" style="font-size:28px">←</span><img id="chatImg" onclick="openPerson(currentChat)" style="width:48px;height:48px;border-radius:50%">
-‎<div onclick="openPerson(currentChat)"><b id="chatName"></b><br><small id="chatStatus" style="color:#d8ffd8"></small></div></div>
-‎<div id="messages" style="padding:14px"></div>
-‎<div style="position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;display:flex;gap:8px">
-‎<input id="msgInput" placeholder="Message..." style="flex:1;margin:0;border-radius:25px"><button onclick="sendMsg()" style="width:auto;margin:0">Send</button></div></div>
-‎<div id="notifications"><div class="top"><span onclick="showPage('home')" style="font-size:28px">←</span><b style="font-size:24px">Notifications 🔔</b></div><div id="notifList"></div></div>
-‎<div id="searchPage"><div class="top"><span onclick="showPage('home')" style="font-size:28px">←</span><b style="font-size:24px">Search 🔍</b></div>
-‎<div class="card"><input id="searchInput" placeholder="Search people, posts, district..." oninput="doSearch()" style="width:100%;margin:0"></div><div id="searchResults"></div></div>
-‎<div id="profile"><div class="top"><div class="bubbleSmall">P</div><b id="profileTop" style="font-size:22px"></b>
-‎<span onclick="showPage('settings')" style="margin-left:auto;font-size:26px">⚙️</span></div>
-‎<img id="coverImg" src="https://picsum.photos/seed/pipocover/800/300" style="width:100%;height:170px;object-fit:cover">
-‎<div class="card" style="text-align:center;margin-top:-55px"><img id="profileImg" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid #fff">
-‎<h2 id="profileName"></h2><p id="profileBio"></p>
-‎<div class="stat"><div onclick="viewMyPosts()"><b id="statPosts">0</b><br><small>Posts 👆</small></div><div onclick="viewFollowers()"><b id="statFollowers">0</b><br><small>Followers 👆</small></div><div onclick="viewFollowing()"><b id="statFollowing">0</b><br><small>Following 👆</small></div></div><br>
-‎<button onclick="editProfile()">Edit profile</button>
-‎<details><summary>Change profile photo 📷</summary><input type="file" id="profileFile" accept="image/*" onchange="changePhoto()"></details>
-‎<details><summary>Change cover photo 🖼️</summary><input type="file" id="coverFile" accept="image/*" onchange="changeCover()"></details></div>
-‎<div id="myPosts"></div><div class="bottom" id="navProfile"></div></div>
-‎<div id="otherProfile"><div class="top"><span onclick="showPage('people')" style="font-size:28px">←</span><b id="otherTop" style="font-size:22px"></b>
-‎<span onclick="blockPerson()" style="margin-left:auto;font-size:26px">⋮</span></div>
-‎<div class="card" style="text-align:center"><img id="otherImg" style="width:120px;height:120px;border-radius:50%">
-‎<h2 id="otherName"></h2><p id="otherBio"></p><div id="otherWarn"></div>
-‎<div class="stat"><div><b id="otherPosts">1</b><br><small>Posts</small></div><div><b id="otherFollowers">0</b><br><small>Followers</small></div><div><b>0</b><br><small>Following</small></div></div><br>
-‎<button id="otherFollow" onclick="followOther()">Follow</button><button class="white" onclick="messageOther()">💬 Message</button></div>
-‎<div id="otherFeed"></div></div>
-‎<div id="settings"><div class="top"><span onclick="showPage('profile')" style="font-size:28px">←</span><b onclick="founderTap()" style="font-size:22px">PIPO SETTINGS</b></div>
-‎<div class="card"><h3>1. Account</h3>
-‎<button class="white" onclick="accountInfo()" style="width:100%">📱 Email or phone, birthday, gender</button>
-‎<button class="white" onclick="changePass()" style="width:100%">🔑 Change password</button>
-‎<h3>2. Privacy</h3><button class="white" onclick="onlinePrivacy()" style="width:100%">🟢 Who can see me online</button>
-‎<button class="white" onclick="blockedList()" style="width:100%">🚫 Blocked contacts</button>
-‎<h3>3. Notifications</h3><button class="white" onclick="notifSetting()" style="width:100%">🔔 Notifications on/off</button>
-‎<button class="white" id="langBtn" onclick="changeLanguage()" style="width:100%">🌍 Language: English</button>
-‎<h3>4. Help</h3><button class="white" onclick="openGuide()" style="width:100%">❓ Help Center</button>
-‎<button class="white" onclick="reportProblem()" style="width:100%">⚠️ Report a Problem</button>
-‎<h3>5. About</h3><button class="white" onclick="showPage('p6')" style="width:100%">📜 Terms, Privacy Policy, Learn More</button>
-‎<button class="white" onclick="logout()" style="width:100%">↩ Log out</button></div></div>
-‎<div id="admin"><div class="top"><button onclick="showPage('settings')" style="width:auto;margin:0">←<br>Back</button>
-‎<div><b style="font-size:24px">👑 Founder Control Center</b><br><small style="color:#d8ffd8">PIPO • Full control</small></div></div>
-‎<div class="card"><h3>📊 App Stats</h3><div class="stat">
-‎<div onclick="viewTotal()"><b id="adminTotal">0</b><br><small>Total Users 👆</small></div>
-‎<div onclick="viewActive()"><b id="adminActive">0</b><br><small>Active Today 👆</small></div>
-‎<div onclick="viewPostsToday()"><b id="adminPosts">0</b><br><small>Posts Today 👆</small></div>
-‎<div onclick="adminReports()"><b id="adminWaiting">0</b><br><small>waiting Reports 👆</small></div></div></div>
-‎<div class="card"><h3>🎛️ Controls</h3>
-‎<button onclick="founderBlock()" style="width:100%">🚫 Block Person Forever, by Rules</button>
-‎<button onclick="banDistrict()" style="width:100%">🏙️ Ban a District</button>
-‎<button onclick="banCountry()" style="width:100%">🇺🇬 Ban a Country</button>
-‎<button onclick="removePostFounder()" style="width:100%">🗑️ Remove Post</button>
-‎<button onclick="adminReports()" style="width:100%">⚠️ Review Reports</button>
-‎<button onclick="adminAnnounce()" style="width:100%">📢 Send announcement</button></div>
-‎<div id="adminList"></div></div>
-‎<script>
-‎let myName="",myDistrict="Mbale",feedMode="for",currentChat=null,currentPerson=null,postMedia="",notifOn=true,founderCount=0,onlineWho="Everyone";
-‎let users=[{name:"Amina",district:"Mbale",village:"Nkoma",img:201,follow:false,post:"Good evening my people 💚",status:"Verified ✅"},
-‎{name:"Brian Kato ✅",district:"Mbale",village:"Wanale",img:202,follow:false,post:"Golden hour in Mbale 🇺🇬💚",status:"Pending ⏳"},
-‎{name:"Sarah",district:"Jinja",village:"Bugembe",img:203,follow:false,post:"Community clean-up 🌍",status:"Verified ✅"},
-‎{name:"David",district:"Mbarara",village:"Kakoba",img:204,follow:false,post:"Football day ⚽",status:"Pending ⏳"},
-‎{name:"Grace",district:"Gulu",village:"Bardege",img:205,follow:false,post:"Hello PIPO 👋",status:"Verified ✅"}];
-‎let posts=[{name:"Amina",district:"Mbale",img:201,text:"Good evening my people 💚",likes:1,liked:false,comments:["Beautiful! 💚"]},
-‎{name:"Brian Kato ✅",district:"Mbale",img:202,text:"Golden hour in Mbale 🇺🇬💚",likes:1,liked:false,comments:["Nice photo!"]},
-‎{name:"Sarah",district:"Jinja",img:203,text:"Community clean-up 🌍",likes:1,liked:false,comments:[]}];
-‎‎let chats=[{name:"Amina",img:201,msg:"Hi! 👋",time:"10:30",unread:1,online:true,msgs:["Hi! 👋","Welcome to PIPO 💚"]},
-‎{name:"Brian Kato ✅",img:202,msg:"Welcome to Mbale!",time:"Yesterday",unread:0,online:false,msgs:["Welcome to Mbale!"]}];
-‎let notifs=[{type:"comment",from:"Amina",text:"💬 Amina commented on your post: Beautiful! 💚",post:0,read:false},
-‎{type:"follow",from:"Sarah",text:"👤 Sarah followed you",post:null,read:false},
-‎{type:"like",from:"Grace",text:"❤️ Grace liked your post",post:0,read:false},
-‎{type:"announce",from:"PIPO",text:"📢 PIPO: Welcome! Only photos, no video 💚",post:null,read:false}];
-‎let reports=[{name:"David",reason:"Insulting people",district:"Mbarara",status:"waiting"},
-‎{name:"Sarah",reason:"Fake photo",district:"Jinja",status:"waiting"}];
-‎let blocked=[];
-‎setTimeout(function(){splash.style.display="none";p2.style.display="block"},2500);
-‎function setLang(l,el){document.querySelectorAll(".lang").forEach(function(b){b.classList.remove("on")});el.classList.add("on");
-‎let w={en:["Choose language","Enter your name","Enter your birthday","You must be 16 or above","What's your gender?","Select gender","Female","Male","NEXT"],
-‎sw:["Chagua lugha","Ingiza jina lako","Ingiza siku yako ya kuzaliwa","Lazima uwe miaka 16 au zaidi","Jinsia yako ni ipi?","Chagua jinsia","Mwanamke","Mwanaume","ENDELEA"],
-‎lg:["Londa olulimi","Wandiika erinnya lyo","Wandiika olunaku lwo olw'amazaalibwa","Oteekwa okuba emyaka 16 oba okusingawo","Oli musajja oba mukazi?","Londa","Mukazi","Musajja","GENDERA"]}[l];
-‎tLang.innerText=w[0];tName.innerText=w[1];tBirth.innerText=w[2];tAge.innerText=w[3];tGender.innerText=w[4];tSelect.innerText=w[5];tFemale.innerText=w[6];tMale.innerText=w[7];tNext.innerText=w[8]}
-‎function go3(){let a=new Date(birth.value),t=new Date(),age=t.getFullYear()-a.getFullYear();
-‎if(!fullName.value.trim()||!birth.value||!gender.value){e2.innerText="Fill name, birthday and gender";return}
-‎if(age<16){e2.innerText="Sorry, you must be 16 or above";return}
-‎myName=fullName.value.trim();p2.style.display="none";p3.style.display="block"}
-‎function go4(){if(pass.value.length<6){e3.innerText="Password must be 6 to 10";return}p3.style.display="none";p4.style.display="block"}
-‎function go5(){let v=mobile.value.trim();if(!(v.includes("@")&&v.includes("."))&&v.replace(/[^0-9]/g,"").length<9){e4.innerText="Enter correct email or phone number";return}
-‎sent.innerText="We sent a code to "+v+" via Email, SMS or WhatsApp.";p4.style.display="none";p5.style.display="block"}
-‎function go6(){if(code.value!=="123456"){e5.innerText="Wrong code. Test code is 123456";return}p5.style.display="none";p6.style.display="block"}
-‎function agree(){p6.style.display="none";showPage("home")}
-‎function showPage(id){["home","people","chat","chatRoom","profile","otherProfile","settings","notifications","searchPage","admin","p6"].forEach(function(x){document.getElementById(x).style.display="none"});
-‎document.getElementById(id).style.display="block";window.scrollTo(0,0);
-‎if(id==="home")renderFeed();if(id==="people")renderPeople();if(id==="chat")renderChats();if(id==="profile")renderProfile();if(id==="admin")renderAdmin();updateBell();makeNavs()}
-‎function makeNav(id,on){let items=[["home","⌂","Home"],["people","☺☺","People"],["chat","✉","Chat"],["profile","☺","Profile"]];
-‎document.getElementById(id).innerHTML=items.map(function(x){return '<div class="'+(x[0]===on?"on":"")+'" onclick="showPage(\''+x[0]+'\')"><b>'+x[1]+'</b>'+x[2]+'</div>'}).join("")}
-‎function makeNavs(){makeNav("navHome","home");makeNav("navPeople","people");makeNav("navChat","chat");makeNav("navProfile","profile")}
-‎function setFeed(m){feedMode=m;tabFol.classList.toggle("on",m==="fol");tabFor.classList.toggle("on",m==="for");renderFeed()}
-‎function postHTML(p,i){return '<div class="card"><div class="head" onclick="openByName(\''+p.name+'\')"><img src="https://i.pravatar.cc/150?img='+p.img+'"><div><b>'+p.name+'</b><br><small>📍 '+p.district+' • Just now</small></div></div>'+
-‎'<p>'+p.text+'</p><img class="postImg" src="'+(p.media||"https://picsum.photos/seed/pipo"+i+"/600/400")+'">'+
-‎'<div class="act"><span onclick="likePost('+i+')">'+(p.liked?"❤️":"🤍")+" "+p.likes+'</span><span onclick="commentPost('+i+')">💬 '+p.comments.length+'</span>'+
-‎'<span onclick="sharePost('+i+')">↗ Share</span><span onclick="reportPost('+i+')" style="margin-left:auto">⚠️ Report</span></div>'+
-‎(p.comments.length?'<p><small>'+p.comments.join("<br>")+'</small></p>':"")+'</div>'}
-‎function renderFeed(){let list=feedMode==="fol"?posts.filter(function(p){let u=users.find(function(x){return x.name===p.name});return p.name===myName||(u&&u.follow)}):posts;
-‎feed.innerHTML=list.length?list.map(function(p){return postHTML(p,posts.indexOf(p))}).join(""):'<div class="card">Follow people to see their posts here 💚</div>'}
-‎function previewFile(){let f=postFile.files[0];if(!f)return;let r=new FileReader();
-‎r.onload=function(e){postMedia=e.target.result;filePrev.innerHTML='<img class="postImg" src="'+postMedia+'">'};r.readAsDataURL(f)}
-‎function quickAdd(){if(!quickPost.value.trim()&&!postMedia){alert("Write something or choose a photo");return}
-‎posts.unshift({name:myName,district:myDistrict,img:12,text:quickPost.value,likes:1,liked:false,comments:[],media:postMedia});
-‎quickPost.value="";postMedia="";filePrev.innerHTML="";postFile.value="";renderFeed()}
-‎function likePost(i){posts[i].liked=!posts[i].liked;posts[i].likes+=posts[i].liked?1:-1;renderFeed()}
-‎function commentPost(i){let c=prompt("Write comment");if(c){posts[i].comments.push(myName+": "+c);renderFeed()}}
-‎function sharePost(i){alert("Share this post:\n"+posts[i].text+"\n\nCopy and send to your people 💚")}
-‎function reportPost(i){let r=prompt("Why report "+posts[i].name+"?\nExample: insulting, fake photo, scam");if(!r)return;
-‎reports.push({name:posts[i].name,reason:r,district:posts[i].district,status:"waiting"});alert("Reported ⚠️ Founder will review. Thank you.")}
-‎function renderPeople(){peopleList.innerHTML='<div class="title">People near you 📍</div>'+users.map(function(u,i){
-‎return '<div class="friend"><img src="https://i.pravatar.cc/150?img='+u.img+'" onclick="openPerson('+i+')"><div onclick="openPerson('+i+')"><b>'+u.name+'</b><br><small>📍 '+u.district+", "+u.village+'</small></div>'+
-‎'<button onclick="toggleFollow('+i+')">'+(u.follow?"Following":"Follow")+'</button></div>'}).join("")}
-‎function toggleFollow(i){users[i].follow=!users[i].follow;renderPeople()}
-‎function openByName(n){if(n===myName){showPage("profile");return}let i=users.findIndex(function(u){return u.name===n});if(i>=0)openPerson(i)}
-‎‎function openPerson(i){currentPerson=i;let u=users[i];showPage("otherProfile");
-‎otherTop.innerText=u.name;otherImg.src="https://i.pravatar.cc/150?img="+u.img;otherName.innerText=u.name;
-‎otherBio.innerText="📍 "+u.district+", "+u.village+" • "+u.status;
-‎otherWarn.innerHTML=u.status.includes("Pending")?'<div class="card" style="background:#fff8e1">⚠️ Not verified yet. Do not send money.</div>':"";
-‎otherFollow.innerText=u.follow?"Following":"Follow";otherFollowers.innerText=u.follow?1:0;
-‎otherFeed.innerHTML=postHTML({name:u.name,district:u.district,img:u.img,text:u.post,likes:1,liked:false,comments:[]},i)}
-‎function followOther(){users[currentPerson].follow=!users[currentPerson].follow;openPerson(currentPerson)}
-‎function messageOther(){openChat(users[currentPerson].name)}
-‎function blockPerson(){let u=users[currentPerson],c=prompt("1. Block "+u.name+"\n2. Report "+u.name+"\nType 1 or 2");if(!c)return;
-‎if(c==="1"){blocked.push(u.name);alert(u.name+" blocked 🚫");showPage("people")}
-‎else{let r=prompt("Why report?");if(r){reports.push({name:u.name,reason:r,district:u.district,status:"waiting"});alert("Reported ⚠️ Founder will review.")}}}
-‎function renderChats(){chatList.innerHTML=chats.map(function(c){let i=users.findIndex(function(u){return u.name===c.name});
-‎return '<div class="friend"><img src="https://i.pravatar.cc/150?img='+c.img+'" onclick="openPerson('+i+')"><div onclick="openChat(\''+c.name+'\')" style="flex:1"><b>'+c.name+(c.online?" 🟢":"")+'</b><br><small>'+c.msg+'</small></div>'+
-‎'<small>'+c.time+(c.unread?'<br><b style="color:#00a651">● '+c.unread+"</b>":"")+'</small></div>'}).join("")}
-‎function openChat(name){let c=chats.find(function(x){return x.name===name});
-‎if(!c){let u=users.find(function(x){return x.name===name});c={name:name,img:u?u.img:12,msg:"",time:"Now",unread:0,online:true,msgs:["Hi "+name+" 👋"]};chats.unshift(c)}
-‎currentChat=users.findIndex(function(u){return u.name===name});c.unread=0;showPage("chatRoom");
-‎chatImg.src="https://i.pravatar.cc/150?img="+c.img;chatName.innerText=c.name;
-‎chatStatus.innerText=c.online?"🟢 Online now":"Last seen recently";renderMsgs(c)}
-‎function renderMsgs(c){messages.innerHTML=c.msgs.map(function(m,i){return '<div style="text-align:'+(i%2?"right":"left")+'"><span style="display:inline-block;background:'+(i%2?"#006b35;color:#fff":"#fff")+';padding:11px 14px;border-radius:18px;margin:5px">'+m+'</span></div>'}).join("")}
-‎function sendMsg(){if(!msgInput.value.trim())return;let c=chats.find(function(x){return x.name===chatName.innerText});
-‎c.msgs.push(msgInput.value);c.msg=msgInput.value;msgInput.value="";renderMsgs(c);
-‎setTimeout(function(){c.msgs.push("Okay 💚");renderMsgs(c)},800)}
-‎function updateBell(){let n=notifs.filter(function(x){return !x.read}).length;bell.innerText=n||""}
-‎function openNotifs(){showPage("notifications");
-‎notifList.innerHTML=notifs.map(function(n,i){return '<div class="card" onclick="openNotif('+i+')" style="background:'+(n.read?"#fff":"#eaffea")+'"><b>'+n.text+'</b><br><small>Tap to open 👆</small></div>'}).join("");updateBell()}
-‎function openNotif(i){let n=notifs[i];n.read=true;updateBell();
-‎if(n.type==="announce"){alert(n.text);openNotifs();return}
-‎if(n.post!==null&&posts[n.post]){showPage("home");setTimeout(function(){alert(n.text+"\n\nPost: "+posts[n.post].text)},200);return}
-‎openByName(n.from)}
-‎function openSearch(){showPage("searchPage");searchInput.value="";doSearch()}
-‎function doSearch(){let q=searchInput.value.toLowerCase();
-‎let pu=users.filter(function(u){return (u.name+" "+u.district+" "+u.village).toLowerCase().includes(q)});
-‎let pp=posts.filter(function(p){return (p.name+" "+p.text+" "+p.district).toLowerCase().includes(q)});
-‎searchResults.innerHTML='<div class="title">People</div>'+(pu.length?pu.map(function(u){let i=users.indexOf(u);
-‎return '<div class="friend"><img src="https://i.pravatar.cc/150?img='+u.img+'" onclick="openPerson('+i+')"><div onclick="openPerson('+i+')"><b>'+u.name+'</b><br><small>📍 '+u.district+", "+u.village+'</small></div></div>'}).join(""):'<div class="card">No people found</div>')+
-‎'<div class="title">Posts</div>'+(pp.length?pp.map(function(p){return postHTML(p,posts.indexOf(p))}).join(""):'<div class="card">No posts found</div>')}
-‎function renderProfile(){profileTop.innerText=myName;profileName.innerText=myName;
-‎profileImg.src="https://i.pravatar.cc/150?img=12";profileBio.innerText="📍 "+myDistrict+" • PIPO member 💚";
-‎let mine=posts.filter(function(p){return p.name===myName});
-‎statPosts.innerText=mine.length;statFollowers.innerText=2;statFollowing.innerText=users.filter(function(u){return u.follow}).length;
-‎myPosts.innerHTML=mine.length?mine.map(function(p){return postHTML(p,posts.indexOf(p))}).join(""):'<div class="card">No posts yet. Post a photo on Home 📷</div>'}
-‎function viewMyPosts(){let mine=posts.filter(function(p){return p.name===myName});
-‎myPosts.innerHTML='<div class="title">📝 My Posts '+mine.length+'</div>'+(mine.length?mine.map(function(p){return postHTML(p,posts.indexOf(p))}).join(""):'<div class="card">No posts yet. Post a photo on Home 📷</div>');myPosts.scrollIntoView()}
-‎function viewFollowers(){let f=users.slice(0,2);
-‎myPosts.innerHTML='<div class="title">👥 Followers '+f.length+'</div>'+f.map(function(u){let i=users.indexOf(u);
-‎return '<div class="friend"><img src="https://i.pravatar.cc/150?img='+u.img+'" onclick="openPerson('+i+')"><div onclick="openPerson('+i+')"><b>'+u.name+'</b><br><small>📍 '+u.district+", "+u.village+'</small></div></div>'}).join("");myPosts.scrollIntoView()}
-‎function viewFollowing(){let f=users.filter(function(u){return u.follow});
-‎myPosts.innerHTML='<div class="title">👥 Following '+f.length+'</div>'+(f.length?f.map(function(u){let i=users.indexOf(u);
-‎return '<div class="friend"><img src="https://i.pravatar.cc/150?img='+u.img+'" onclick="openPerson('+i+')"><div onclick="openPerson('+i+')"><b>'+u.name+'</b><br><small>📍 '+u.district+", "+u.village+'</small></div></div>'}).join(""):'<div class="card">You follow nobody yet. Go People, tap Follow 💚</div>');myPosts.scrollIntoView()}
-‎function editProfile(){let n=prompt("Name",myName);if(n)myName=n;let d=prompt("District",myDistrict);if(d)myDistrict=d;renderProfile()}
-‎function changePhoto(){let f=profileFile.files[0];if(f)profileImg.src=URL.createObjectURL(f)}
-‎function changeCover(){let f=coverFile.files[0];if(f)coverImg.src=URL.createObjectURL(f)}
-‎function accountInfo(){alert("📱 Email or phone: "+mobile.value+"\n🎂 Birthday: "+birth.value+"\n👤 Gender: "+gender.value)}
-‎function changePass(){let p=prompt("New password 6 to 10");if(p&&p.length>=6){pass.value=p;alert("Password changed 🔑")}else if(p)alert("Too short")}
-‎function onlinePrivacy(){let c=prompt("Who can see me online?\n1. Everyone\n2. Followers\n3. Nobody");onlineWho=["Everyone","Followers","Nobody"][c-1]||onlineWho;alert("🟢 "+onlineWho)}
-‎function blockedList(){alert(blocked.length?"🚫 Blocked:\n"+blocked.join("\n"):"No blocked contacts")}
-‎function notifSetting(){notifOn=!notifOn;alert("🔔 Notifications "+(notifOn?"ON":"OFF"))}
-‎function changeLanguage(){let c=prompt("🌍 Choose language\n1. English\n2. Swahili\n3. Luganda\nType 1, 2 or 3");if(!c)return;
-‎let names=["English","Swahili","Luganda"],codes=["en","sw","lg"];
-‎if(!names[c-1]){alert("Type 1, 2 or 3");return}
-‎langBtn.innerText="🌍 Language: "+names[c-1];
-‎setLang(codes[c-1],document.querySelectorAll(".lang")[c-1]);
-‎alert("🌍 Language changed to "+names[c-1]+" 💚")}
-‎function reportProblem(){let r=prompt("Report a Problem: what happened?");if(r){reports.push({name:myName,reason:"Problem: "+r,district:myDistrict,status:"waiting"});alert("Sent to Founder ⚠️")}}
-‎function logout(){location.reload()}
-‎function openGuide(){alert("❓ PIPO GUIDE\n\n⌂ Home: see posts, post photo only, start 1 like\n☺☺ People: 🔍 search, Follow\n✉ Chat: tap name/photo to see profile\n☺ Profile: tap Posts, Followers, Following\n🔔 Notifications: tap to open\n🌍 Settings: change language\n⚠️ Report bad people\n\nOnly photos, no video 💚")}
-‎‎function founderTap(){founderCount++;if(founderCount<3)return;founderCount=0;
-‎let p=prompt("👑 Founder password");if(p==="PIPO2026"){showPage("admin")}else if(p)alert("Wrong password")}
-‎function renderAdmin(){adminTotal.innerText=users.length+1;adminActive.innerText=users.length;
-‎adminPosts.innerText=posts.length;adminWaiting.innerText=reports.filter(function(r){return r.status==="waiting"}).length}
-‎function viewTotal(){adminList.innerHTML='<div class="card"><h3>👥 Total Users '+(users.length+1)+'</h3><p>👑 '+myName+' (Founder)</p>'+
-‎users.map(function(u){return '<p><b>'+u.name+'</b><br><small>📍 '+u.district+", "+u.village+" • "+u.status+'</small></p>'}).join("")+'</div>';adminList.scrollIntoView()}
-‎function viewActive(){adminList.innerHTML='<div class="card"><h3>🟢 Active Today '+users.length+'</h3>'+
-‎users.map(function(u){return '<p>🟢 <b>'+u.name+'</b> <small>📍 '+u.district+'</small></p>'}).join("")+'</div>';adminList.scrollIntoView()}
-‎function viewPostsToday(){adminList.innerHTML='<div class="title">📝 Posts Today '+posts.length+'</div>'+
-‎posts.map(function(p,i){return postHTML(p,i)}).join("");adminList.scrollIntoView()}
-‎function founderBlock(){let n=prompt("Type name to BLOCK FOREVER:\n"+users.map(function(u){return u.name}).join("\n"));if(!n)return;
-‎let i=users.findIndex(function(u){return u.name.toLowerCase()===n.toLowerCase()});
-‎if(i<0){alert("Name not found, type exact name");return}
-‎let rule=prompt("Which rule did "+users[i].name+" break?");if(!rule)return;
-‎if(confirm("Block "+users[i].name+" FOREVER for: "+rule+"?")){blocked.push(users[i].name);users.splice(i,1);renderAdmin();alert("Blocked forever 🚫")}}
-‎function banDistrict(){let d=prompt("Type district to BAN:");if(!d)return;
-‎if(confirm("Ban all people in "+d+"?")){users=users.filter(function(u){return u.district.toLowerCase()!==d.toLowerCase()});renderAdmin();alert(d+" banned 🏙️")}}
-‎function banCountry(){let c=prompt("Type country to BAN:");if(c&&confirm("Ban "+c+"?"))alert(c+" banned 🇺🇬")}
-‎function removePostFounder(){adminList.innerHTML='<div class="title">🗑️ Tap Remove on post</div>'+
-‎posts.map(function(p,i){return '<div class="card"><b>'+(i+1)+". "+p.name+'</b><p>'+p.text+'</p><button onclick="delPost('+i+')">🗑️ Remove this post</button></div>'}).join("");adminList.scrollIntoView()}
-‎function delPost(i){if(confirm("Remove post by "+posts[i].name+"?")){posts.splice(i,1);renderAdmin();removePostFounder();alert("Post removed 🗑️")}}
-‎function adminReports(){adminList.innerHTML='<div class="title">⚠️ Reports</div>'+(reports.length?reports.map(function(r,i){
-‎return '<div class="card"><b>'+r.name+'</b> 📍 '+r.district+'<p>'+r.reason+'</p><small>Status: '+r.status+'</small><br><br>'+
-‎'<button onclick="reportAction('+i+',\'warn\')" style="width:auto">⚠️ Warn</button> <button onclick="reportAction('+i+',\'block\')" style="width:auto">🚫 Block forever</button> <button class="white" onclick="reportAction('+i+',\'ok\')" style="width:auto">✅ No problem</button></div>'}).join(""):'<div class="card">No reports</div>');adminList.scrollIntoView()}
-‎function reportAction(i,a){let r=reports[i];
-‎if(a==="block"){let x=users.findIndex(function(u){return u.name===r.name});if(x>=0)users.splice(x,1);blocked.push(r.name)}
-‎r.status=a==="warn"?"warned":a==="block"?"blocked forever":"no problem";renderAdmin();adminReports();alert(r.name+": "+r.status)}
-‎function adminAnnounce(){let m=prompt("📢 Announcement to all PIPO");if(!m)return;
-‎notifs.unshift({type:"announce",from:"PIPO",text:"📢 PIPO: "+m,post:null,read:false});updateBell();alert("Announcement sent 📢")}
-‎makeNavs();
-‎</script></body></html>
-‎<style>
-body{background:#eaffea;font-family:Arial;margin:0;text-align:center;color:#063}
-h1{color:#006b35;font-size:58px;margin:6px;letter-spacing:3px}
-.page{display:none;padding:20px 14px}
-button{background:#006b35;color:#fff;padding:15px;border:0;border-radius:30px;width:88%;margin:9px;font-weight:bold;font-size:16px}
-.white{background:#fff;color:#006b35;border:2px solid #006b35}
-input,select{width:88%;padding:15px;margin:7px;border:1px solid #b9dfc2;border-radius:14px;box-sizing:border-box;font-size:16px;background:#fff}
-#splash{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#eaffea,#d8ffd8)}
-.bubble{width:170px;height:170px;border-radius:50% 50% 50% 18px;background:linear-gradient(135deg,#006b35,#00a651 45%,#b6d900 80%,#ffe600);color:#fff;font-size:105px;font-weight:900;line-height:170px}
-.bubbleSmall{width:46px;height:46px;border-radius:50% 50% 50% 8px;background:linear-gradient(135deg,#006b35,#00a651 45%,#b6d900 80%,#ffe600);color:#fff;font-size:30px;font-weight:900;line-height:46px;text-align:center}
-.tag{font-size:21px;color:#006b35}
-.lang{width:28%;background:#fff;color:#006b35;border:2px solid #00a651}
-#home,#people,#chat,#profile,#otherProfile,#settings,#notifications,#searchPage,#admin,#chatRoom{display:none;text-align:left;background:#f2fff4;min-height:100vh;padding-bottom:95px}
-.top{background:#006b35;color:#fff;padding:11px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
-.tabs{background:#fff;margin:10px;border-radius:18px;display:flex;justify-content:space-around;padding:13px;font-weight:bold;color:#006b35}
-.card{background:#fff;margin:12px;padding:14px;border-radius:20px;box-shadow:0 2px 10px #d8ecdd;text-align:left}
-.head{display:flex;gap:10px;align-items:center}.head img{width:52px;height:52px;border-radius:50%;object-fit:cover}
-.postImg{width:100%;height:260px;object-fit:cover;border-radius:16px}
-.act{display:flex;gap:26px;padding-top:12px;font-weight:bold;color:#006b35}
-.create{display:flex;gap:8px}.create input{flex:1;margin:0;border-radius:25px}.create button{width:auto;margin:0}
-.friend{display:flex;align-items:center;gap:12px;background:#fff;margin:12px;padding:14px;border-radius:20px}
-.friend img{width:62px;height:62px;border-radius:50%;object-fit:cover}
-.friend button{width:auto;margin:0 0 0 auto;padding:10px 16px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #b9dfc2;display:flex;justify-content:space-around;padding:8px 0 12px;font-size:12px;font-weight:bold;color:#006b35;z-index:9}
-.bottom div{text-align:center}.bottom b{display:block;font-size:26px;color:#00a651}
-.title{padding:18px 16px 4px;color:#006b35;font-size:28px;font-weight:900}
-.stat{display:flex;gap:10px}.stat div{flex:1;background:#eaffea;border-radius:16px;padding:12px;text-align:center}
-</style>
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPO</title>
+<style>
+*{box-sizing:border-box;font-family:Arial;margin:0}
+body{background:#dff5df}
+#splash{position:fixed;inset:0;background:linear-gradient(#eaffea,#8fe388);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99}
+.logo{width:130px;height:130px;border-radius:35px;background:#087f23;color:white;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:bold}
+.bar{width:180px;height:10px;background:white;border-radius:20px;margin-top:30px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#087f23;animation:load 5s linear forwards}
+@keyframes load{to{width:100%}}
+header{position:sticky;top:0;background:#087f23;color:white;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.mini{background:white;color:#087f23;padding:8px 12px;border-radius:12px;font-weight:bold}
+.icons button{font-size:24px;background:none;border:0;margin-left:10px}
+.tabs{display:flex;background:white}
+.tabs button{flex:1;padding:14px;border:0;background:white;font-size:17px}
+.tabs .on{color:#087f23;font-weight:bold;border-bottom:4px solid #087f23}
+main{max-width:700px;margin:auto;padding:12px 12px 95px}
+.card{background:white;border-radius:18px;padding:14px;margin-bottom:14px}
+textarea,input{width:100%;padding:13px;border:1px solid #bbb;border-radius:12px;font-size:16px}
+.green{background:#087f23;color:white;border:0;padding:13px 20px;border-radius:12px;font-size:16px;font-weight:bold}
+.row{display:flex;gap:10px;align-items:center;margin-top:10px}
+.avatar{width:48px;height:48px;border-radius:50%;background:#087f23;color:white;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;flex:none}
+.name{font-weight:bold;cursor:pointer}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px}
+.photos img{width:100%;height:220px;object-fit:cover;border-radius:10px}
+.photos.one{grid-template-columns:1fr}.photos.one img{height:340px}
+.dots{margin-left:auto;font-size:26px;background:none;border:0}
+.menu{display:none;background:#eaffea;padding:10px;border-radius:10px;margin-top:8px}
+.menu button{display:block;width:100%;padding:10px;border:0;background:none;text-align:left;font-size:16px}
+.actions{display:flex;gap:25px;margin-top:12px}
+.actions button{background:none;border:0;font-size:18px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #ccc;z-index:5}
+nav button{flex:1;background:white;border:0;color:#087f23;padding:9px;font-size:15px;font-weight:bold}
+nav span{display:block;font-size:27px}
+.page{display:none}.show{display:block}
+.online{color:#00a651;font-size:13px}
+.msg{background:#dff5df;padding:10px;border-radius:14px;margin:8px 0;max-width:80%}
+.mine{background:#087f23;color:white;margin-left:auto}
+#preview img{width:70px;height:70px;object-fit:cover;border-radius:10px;margin:5px}
+</style></head><body>
+
+<div id="splash"><div class="logo">PIPO</div>
+<h2 style="color:#065f1a;margin-top:18px">your people, your place</h2>
+<div class="bar"><i></i></div></div>
+
+<header><div class="row" style="margin:0"><div class="mini">PIPO</div>
+<small>your people<br>your place</small></div>
+<div class="icons">
+<button onclick="searchPipo()">🔍</button>
+<button onclick="alert('🔔 No new notifications')">🔔</button>
+<button onclick="settings()">⚙️</button></div></header>
+
+<main>
+<section id="homePage" class="page show">
+<div class="tabs"><button id="foryou" class="on" onclick="tab(0)">For you</button>
+<button id="followingTab" onclick="tab(1)">Following</button></div><br>
+
+<div class="card"><b>NDITA SHABAN</b>
+<textarea id="write" placeholder="Write something... ✍️"></textarea>
+<div id="preview"></div>
+<div class="row">
+<label class="green">🖼️ Gallery
+<input id="gallery" type="file" accept="image/*" multiple hidden></label>
+<button class="green" onclick="postNow()">POST ➤</button></div>
+<small>Photo is a must. 1 to 4 photos. No video.</small></div>
+
+<div id="posts"></div></section>
+
+<section id="pipoPage" class="page"><h2>👥 PIPO</h2><br><div id="people"></div></section>
+
+<section id="chatPage" class="page"><h2>💬 CHAT</h2><br><div id="chats"></div>
+<div id="thread"></div></section>
+
+<section id="profilePage" class="page"><div class="card" style="text-align:center">
+<div class="avatar" style="margin:auto;width:90px;height:90px;font-size:40px">N</div>
+<h2 id="myName">NDITA SHABAN</h2><p>your people, your place</p><br>
+<b id="counts"></b><p>Profile still being built 🚧</p></div>
+<div id="myPosts"></div></section>
+</main>
+
+<nav>
+<button onclick="page('homePage')"> <span>🏠</span>HOME</button>
+<button onclick="page('pipoPage')"><span>👥</span>PIPO</button>
+<button onclick="page('chatPage')"><span>💬</span>CHAT</button>
+<button onclick="page('profilePage')"><span>👤</span>PROFILE</button>
+</nav>
+
 <script>
-setTimeout(function(){
-var s=document.getElementById('splash');
-if(s)s.style.display='none';
-var p=document.querySelector('.page');
-if(p)p.style.display='block';
-},2000);
-</script>
-<script>
-var words=[
-["Choose language","Chagua lugha","Londa olulimi"],
-["Enter your name","Andika jina lako","Wandiika erinnya lyo"],
-["Enter your birthday","Andika tarehe ya kuzaliwa","Wandiika olunaku lw'amazaalibwa"],
-["You must be 16 or above","Lazima uwe na miaka 16 au zaidi","Olina okuba n'emyaka 16 oba okusingawo"],
-["What's your gender?","Jinsia yako ni ipi?","Oli musajja oba mukazi?"],
-["NEXT","ENDELEA","GUNDAWO"],
-["Male","Mwanaume","Musajja"],
-["Female","Mwanamke","Mukazi"]
+setTimeout(()=>splash.style.display='none',5000);
+let me='NDITA SHABAN',followed=new Set(),chosen=[],onlyFollowing=false;
+let posts=[
+{name:'AMINA NAKATO',text:'Our market today 💚',imgs:['https://picsum.photos/seed/pipo1/700/500'],likes:12,liked:false,comments:['Nice 💚'],myComments:0},
+{name:'JOHN MUGISHA',text:'',imgs:['https://picsum.photos/seed/pipo2/700/500','https://picsum.photos/seed/pipo3/700/500'],likes:8,liked:false,comments:[],myComments:0}
 ];
-function setLang(n){
-document.querySelectorAll('h1,h2,h3,p,button,option,label,span,div').forEach(function(e){
-if(e.children.length)return;
-var t=e.textContent.trim();
-words.forEach(function(w){
-if(w.indexOf(t)>-1)e.textContent=w[n];
-});
-});
-}
-document.querySelectorAll('button').forEach(function(b){
-var t=b.textContent.trim();
-if(t=='English')b.onclick=function(){setLang(0)};
-if(t=='Swahili')b.onclick=function(){setLang(1)};
-if(t=='Luganda')b.onclick=function(){setLang(2)};
-if(t=='NEXT'||t=='ENDELEA'||t=='GUNDAWO'){
-b.onclick=function(){
-var pages=document.querySelectorAll('.page');
-var cur=b.closest('.page');
-var i=Array.from(pages).indexOf(cur);
-if(cur)cur.style.display='none';
-if(pages[i+1])pages[i+1].style.display='block';
-window.scrollTo(0,0);
-};
-}
-});
-</script>
-<script>
-document.addEventListener('click',function(e){
-var t=e.target.textContent.trim();
-if(t=='English')setLang(0);
-if(t=='Swahili')setLang(1);
-if(t=='Luganda')setLang(2);
-if(t=='NEXT'||t=='ENDELEA'||t=='GUNDAWO'){
-var pages=document.querySelectorAll('.page');
-var cur=e.target.closest('.page');
-var i=Array.from(pages).indexOf(cur);
-if(cur)cur.style.display='none';
-if(pages[i+1])pages[i+1].style.display='block';
-window.scrollTo(0,0);
-}
-},true);
-</script>
-<script>
-document.addEventListener('click',function(e){
-var t=e.target.textContent.trim();
-if(t=='I AGREE'||t=='CREATE ACCOUNT'||t=='LOG IN'||t=='LOGIN'||t=='CONTINUE'){
-var pages=document.querySelectorAll('.page');
-var cur=e.target.closest('.page');
-var i=Array.from(pages).indexOf(cur);
-if(cur)cur.style.display='none';
-if(pages[i+1])pages[i+1].style.display='block';
-window.scrollTo(0,0);
-}
-},true);
-</script>
-<script>
-document.addEventListener('click',function(e){
-var t=e.target.textContent.trim();
-if(t=='I AGREE'){
-var pages=document.querySelectorAll('.page');
-var cur=e.target.closest('.page');
-var i=Array.from(pages).indexOf(cur);
-for(var j=i+1;j<pages.length;j++){
-if(pages[j].textContent.trim().length>20){
-pages.forEach(function(p){p.style.display='none'});
-pages[j].style.display='block';
-break;
-}
-}
-window.scrollTo(0,0);
-}
-},true);
-</script>
-<script>
-document.addEventListener('click',function(e){
-var t=e.target.textContent.trim();
-if(t=='I AGREE'){
-document.querySelectorAll('.page').forEach(function(p){p.style.display='none'});
-var h=document.getElementById('home');
-if(h)h.style.display='block';
-window.scrollTo(0,0);
-}
-},true);
-</script>
-<script>
-document.addEventListener('click',function(e){
-var t=e.target.textContent.trim();
-if(t=='Post'){
-var home=document.getElementById('home');
-var inp=home.querySelector('input[type="text"],input:not([type])');
-if(!inp||!inp.value.trim())return;
-var card=document.createElement('div');
-card.className='card';
-var name=document.createElement('b');
-name.textContent='Shaban Ndita';
-var txt=document.createElement('p');
-txt.textContent=inp.value;
-var act=document.createElement('div');
-act.className='act';
-act.innerHTML='<span>♡ Like</span><span>💬 Comment</span><span>↗ Share</span>';
-var likes=0;
-act.children[0].onclick=function(){likes++;this.textContent='♥ Like '+likes};
-card.appendChild(name);
-card.appendChild(txt);
-card.appendChild(act);
-var box=inp.closest('.card');
-box.parentNode.insertBefore(card,box.nextSibling);
-inp.value='';
-}
-},true);
-</script><script>
-document.addEventListener('click',function(e){
-var t=e.target.textContent.trim();
-if(t=='I AGREE'){
-setTimeout(function(){
-document.querySelectorAll('.page').forEach(function(p){
-p.style.setProperty('display','none','important');
-});
-var h=document.getElementById('home');
-if(h)h.style.setProperty('display','block','important');
-window.scrollTo(0,0);
-},100);
-}
-},true);
-</script>
-<script>
-setInterval(function(){
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.trim()!='NEXT')return;
-var p=b.closest('.page');
-if(!p||p.offsetParent===null)return;
-var ok=true;
-p.querySelectorAll('input,select').forEach(function(i){
-var v=i.value.trim();
-if(!v)ok=false;
-if(i.type=='password'&&v.length<6)ok=false;
-if(i.placeholder&&i.placeholder.indexOf('------')>-1&&v!='123456')ok=false;
-if(i.type=='date'&&v){
-var age=(Date.now()-new Date(v))/31557600000;
-if(age<16)ok=false;
-}
-});
-b.style.opacity=ok?'1':'0.4';
-b.style.pointerEvents=ok?'auto':'none';
-});
-},300);
-</script>
-<script>
-(function(){
-var nav=document.createElement('div');
-nav.className='bottom';
-nav.style.display='none';
-nav.innerHTML='<div data-p="home"><b>🏠</b>Home</div><div data-p="people"><b>👥</b>People</div><div data-p="chat"><b>💬</b>Chat</div><div data-p="notifications"><b>🔔</b>Alerts</div><div data-p="profile"><b>👤</b>Profile</div>';
-document.body.appendChild(nav);
-setInterval(function(){
-var h=document.getElementById('home');
-if(h&&h.style.display=='block')nav.style.display='flex';
-},500);
-nav.addEventListener('click',function(e){
-var d=e.target.closest('div[data-p]');
-if(!d)return;
-var id=d.dataset.p;
-['home','people','chat','notifications','profile','settings','searchPage'].forEach(function(x){
-var el=document.getElementById(x);
-if(el)el.style.setProperty('display',x==id?'block':'none','important');
-});
-if(!document.getElementById(id)){
-document.getElementById('home').style.setProperty('display','block','important');
-alert(id+' page coming next');
-}
-window.scrollTo(0,0);
-});
-})();
-</script>
-<script>
-setInterval(function(){
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.trim()=='Add Friend')b.textContent='Follow';
-if(b.textContent.trim()=='Requested ✓')b.textContent='Following ✓';
-});
-},300);
-document.addEventListener('click',function(e){
-var t=e.target.textContent.trim();
-if(t=='Follow'||t=='Following ✓'){
-e.stopPropagation();
-e.target.textContent=t=='Follow'?'Following ✓':'Follow';
-}
-},true);
-</script>
-<script>
-setInterval(function(){
-var p=document.getElementById('people');
-if(!p||p.style.display!='block'||p.querySelector('.friend'))return;
-[['Amina N.','Busia • 1 km'],['Brian O.','Busia • 2 km'],['Grace M.','Tororo • 5 km']].forEach(function(x){
-var d=document.createElement('div');
-d.className='friend';
-d.innerHTML='<div class="bubbleSmall">'+x[0][0]+'</div><div><b>'+x[0]+'</b><br><small>'+x[1]+'</small></div>';
-var b=document.createElement('button');
-b.textContent='Follow';
-d.appendChild(b);
-p.appendChild(d);
-});
-},500);
-</script>
-<script>
-setInterval(function(){
-var p=document.getElementById('chat');
-if(!p||p.style.display!='block'||p.querySelector('.friend'))return;
-[['Amina N.','Hello 👋'],['Brian O.','Are you in Busia?'],['Grace M.','Welcome to PIPO 💚']].forEach(function(x){
-var d=document.createElement('div');
-d.className='friend';
-d.innerHTML='<div class="bubbleSmall">'+x[0][0]+'</div><div><b>'+x[0]+'</b><br><small>'+x[1]+'</small></div>';
-d.onclick=function(){openRoom(x[0])};
-p.appendChild(d);
-});
-},500);
-function openRoom(name){
-var r=document.createElement('div');
-r.style.cssText='position:fixed;inset:0;background:#eaffea;z-index:20;padding:16px;text-align:left';
-r.innerHTML='<button style="width:auto">← Back</button><h2>'+name+'</h2><div class="card">Hello 👋</div><div id="msgs"></div><div class="create"><input placeholder="Message..."><button>Send</button></div>';
-document.body.appendChild(r);
-r.querySelector('button').onclick=function(){r.remove()};
-var inp=r.querySelector('input');
-r.querySelectorAll('button')[1].onclick=function(){
-if(!inp.value.trim())return;
-var m=document.createElement('div');
-m.className='card';
-m.style.textAlign='right';
-m.textContent=inp.value;
-r.querySelector('#msgs').appendChild(m);
-inp.value='';
-};
-}
-</script>
-<script>
-setInterval(function(){
-var p=document.getElementById('notifications');
-if(!p||p.style.display!='block'||p.querySelector('.card'))return;
-[['Amina N.','started following you 👥'],['Brian O.','liked your post ♥'],['Grace M.','sent you a message 💬'],['PIPO','Welcome to PIPO 💚 Your people, your place']].forEach(function(x){
-var d=document.createElement('div');
-d.className='card';
-d.innerHTML='<b>'+x[0]+'</b><p>'+x[1]+'</p><small>Just now</small>';
-p.appendChild(d);
-});
-},500);
-</script>
-<script>
-setInterval(function(){
-var p=document.getElementById('profile');
-if(!p||p.style.display!='block'||document.getElementById('myName'))return;
-var n=(document.getElementById('fullName')||{}).value||'Shaban Ndita';
-var d=document.createElement('div');
-d.id='myName';
-d.style.cssText='text-align:center;padding:10px';
-d.innerHTML='<div class="bubble" style="width:110px;height:110px;line-height:110px;font-size:65px;margin:auto">'+n[0].toUpperCase()+'</div><h2>'+n+'</h2><p>📍 Busia, Uganda</p><p>Your people, your place 💚</p>';
-var s=p.querySelector('.stat');
-if(s)s.parentNode.insertBefore(d,s);
-},500);
-document.addEventListener('click',function(e){
-if(e.target.textContent.trim()=='Edit profile'){
-var n=prompt('Enter your name');
-if(n&&document.querySelector('#myName h2'))document.querySelector('#myName h2').textContent=n;
-}
-},true);
-</script>
-<script>
-setInterval(function(){
-var p=document.getElementById('profile');
-if(!p)return;
-var imgs=p.querySelectorAll('img');
-imgs.forEach(function(im,i){
-if(im.closest('#myName'))return;
-if(i==0){im.style.cssText='width:100%;height:180px;object-fit:cover;display:block;border-radius:16px'}
-else im.style.display='none';
-});
-var s=p.querySelectorAll('.stat b');
-if(s.length>2){
-var f=0;
-document.querySelectorAll('button').forEach(function(b){if(b.textContent.trim()=='Following ✓')f++});
-s[1].textContent=3;
-s[2].textContent=f;
-}
-},500);
-document.addEventListener('change',function(e){
-if(e.target.type!='file'||!e.target.files[0]||!e.target.closest('#profile'))return;
-var url=URL.createObjectURL(e.target.files[0]);
-var box=e.target.closest('details')||e.target.parentNode;
-if(box.textContent.indexOf('cover')>-1){
-var im=document.querySelector('#profile img');
-if(im)im.src=url;
-}else{
-var b=document.querySelector('#myName .bubble');
-if(b)b.innerHTML='<img src="'+url+'" style="width:110px;height:110px;border-radius:50%;object-fit:cover">';
-}
-},true);
-</script>
-<script>
-setInterval(function(){
-var p=document.getElementById('profile');
-if(!p)return;
-var im=p.querySelector('img');
-if(im&&!im.closest('#myName')){
-var box=im.closest('.card');
-if(box)box.style.display='none';
-else im.style.display='none';
-}
-},300);
-</script>
-<style>
-#profile>.card:first-child{display:none!important}
-</style>
-<script>
-setInterval(function(){
-document.querySelectorAll('#profile details,#profile summary').forEach(function(x){
-if(x.textContent.indexOf('cover')>-1){
-var d=x.closest('details')||x;
-d.style.display='none';
-}
-});
-},300);
-</script>
-<script>
-setInterval(function(){
-var p=document.getElementById('profile');
-if(!p)return;
-p.querySelectorAll('.card').forEach(function(c){c.style.display=''});
-p.querySelectorAll('img').forEach(function(im){
-if(!im.closest('#myName'))im.style.cssText='display:none!important;height:0!important';
-});
-},20);
-</script>
-<style>
-#profile>.card:first-child{display:block!important}
-#profile img:not(#myName img){display:none!important}
-</style>
-<style>
-#myName .bubble{padding:0!important;background:none!important;overflow:hidden!important}
-#myName .bubble img{display:block!important}
-</style><script>
-setTimeout(function(){
-var s=document.querySelectorAll('#profile .stat');
-function show(t,list){
-var d=document.createElement('div');
-d.style.cssText='position:fixed;inset:0;background:#0008;z-index:99;display:flex;align-items:center;justify-content:center';
-d.innerHTML='<div style="background:#fff;width:85%;max-height:70%;overflow:auto;border-radius:16px;padding:20px"><h3>'+t+'</h3>'+list.map(function(n){return '<p>👤 '+n+'</p>'}).join('')+'<button onclick="this.closest(\'div\').parentNode.remove()" style="width:100%;padding:12px;background:#00a651;color:#fff;border:0;border-radius:10px">Close</button></div>';
-document.body.appendChild(d);
-}
-if(s[1])s[1].onclick=function(){show('Followers',['Amina','Brian','Grace'])};
-if(s[2])s[2].onclick=function(){
-var names=[];
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.trim()=='Following ✓'){
-var c=b.closest('.card');
-if(c)names.push(c.innerText.split('\n')[0]);
-}
-});
-show('Following',names.length?names:['No one yet']);
-};
-},1000);
-</script>
-<script>
-function pipoList(){try{return JSON.parse(localStorage.pipoFollowing||'[]')}catch(e){return[]}}
-document.addEventListener('click',function(e){
-var b=e.target.closest('button');
-if(!b)return;
-var t=b.textContent.trim();
-if(t!='Follow'&&t!='Following ✓')return;
-var c=b.closest('.card');
-if(!c)return;
-var name=c.innerText.split('\n')[0].trim();
-var list=pipoList();
-if(t=='Follow'&&!list.includes(name))list.push(name);
-if(t=='Following ✓')list=list.filter(function(n){return n!=name});
-localStorage.pipoFollowing=JSON.stringify(list);
-},true);
-document.addEventListener('change',function(e){
-if(e.target.type!='file'||!e.target.files[0]||!e.target.closest('#profile'))return;
-var r=new FileReader();
-r.onload=function(){localStorage.pipoPhoto=r.result};
-r.readAsDataURL(e.target.files[0]);
-},true);
-setInterval(function(){
-var list=pipoList();
-document.querySelectorAll('button').forEach(function(b){
-var c=b.closest('.card');
-if(!c)return;
-var name=c.innerText.split('\n')[0].trim();
-if(list.includes(name))b.textContent='Following ✓';
-});
-var s=document.querySelectorAll('#profile .stat b');
-if(s.length>2)s[2].textContent=list.length;
-var bubble=document.querySelector('#myName .bubble');
-if(bubble&&localStorage.pipoPhoto&&!bubble.querySelector('img')){
-bubble.innerHTML='<img src="'+localStorage.pipoPhoto+'" style="width:110px;height:110px;border-radius:50%;object-fit:cover">';
-}
-},500);
-</script><script>
-document.addEventListener('click',function(e){
-var b=e.target.closest('button');
-if(!b||b.textContent.trim()!='NEXT')return;
-if(!document.body.innerText.includes('Email or phone number'))return;
+let people=['AMINA NAKATO','JOHN MUGISHA','SARAH NAMONO','PETER SSEMAKULA'];
 
-var input=[...document.querySelectorAll('input')].find(function(i){
-return i.offsetParent!==null&&['text','tel','email',''].includes(i.type);
-});
-if(!input)return;
+function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+document.getElementById(id).classList.add('show');window.scrollTo(0,0);drawPeople();drawChats();drawProfile()}
+function tab(x){onlyFollowing=x==1;foryou.classList.toggle('on',x==0);
+followingTab.classList.toggle('on',x==1);drawPosts()}
 
-var v=input.value.trim();
-var email=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-var phone=v.replace(/[\s-]/g,'');
-var fullPhone=/^(\+256|256|0)\d{9}$/.test(phone)||/^\+\d{10,15}$/.test(phone);
+gallery.onchange=e=>{chosen=[...e.target.files].slice(0,4);
+if(e.target.files.length>4)alert('Only 4 photos maximum');
+preview.innerHTML=chosen.map(f=>`<img src="${URL.createObjectURL(f)}">`).join('')};
 
-var err=document.getElementById('pipoContactError');
-if(!err){
-err=document.createElement('p');
-err.id='pipoContactError';
-err.style.cssText='color:red;font-weight:bold;text-align:center';
-input.after(err);
-}
+function postNow(){if(!chosen.length)return alert('🖼️ Add photo first. Writing only is not allowed');
+posts.unshift({name:me,text:write.value,imgs:chosen.map(f=>URL.createObjectURL(f)),
+likes:0,liked:false,comments:[],myComments:0});
+write.value='';chosen=[];preview.innerHTML='';drawPosts()}
 
-if(!email&&!fullPhone){
-e.preventDefault();
-e.stopImmediatePropagation();
-input.style.border='2px solid red';
-err.textContent='Enter a full email or phone number';
-input.focus();
-}else{
-input.style.border='';
-err.textContent='';
-}
-},true);
-</script>
-<script>
-setInterval(function(){
-if(!document.body.innerText.includes('Email or phone number'))return;
-var input=[...document.querySelectorAll('input')].find(function(i){return i.offsetParent!==null});
-if(!input)return;
-var v=input.value.trim();
-var ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^(\+256|256|0)\d{9}$/.test(v.replace(/[\s-]/g,''));
-document.querySelectorAll('button,div,a').forEach(function(x){
-if(x.textContent.trim()=='NEXT'&&x.offsetParent!==null){
-x.style.opacity=ok?'1':'0.4';
-x.style.pointerEvents=ok?'auto':'none';
-}
-});
-input.style.border=ok||!v?'':'2px solid red';
-},200);
-</script><script>
-setInterval(function(){
-function heading(t){
-return [...document.querySelectorAll('h1,h2,h3,p,div')].find(function(x){
-return x.textContent.trim()==t&&x.offsetParent!==null;
-});
-}
-function lock(ok){
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.trim()=='NEXT'&&b.offsetParent!==null){
-b.style.opacity=ok?'1':'0.4';
-b.style.pointerEvents=ok?'auto':'none';
-}
-});
-}
-var inputs=[...document.querySelectorAll('input')].filter(function(i){return i.offsetParent!==null});
-if(heading('Enter your name')&&inputs[0]){
-var name=inputs[0].value.trim();
-var ok=/^[A-Za-z ]{3,}$/.test(name);
-inputs[0].style.border=ok||!name?'':'2px solid red';
-lock(ok);
-}
-if(heading('Email or phone number')&&inputs[0]){
-var v=inputs[0].value.trim();
-var ok2=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^(\+256|256|0)\d{9}$/.test(v.replace(/[\s-]/g,''));
-inputs[0].style.border=ok2||!v?'':'2px solid red';
-lock(ok2);
-}
-},200);
-</script>
-<script>
-setInterval(function(){
-var err=document.getElementById('pipoContactError');
-if(!err)return;
-var input=[...document.querySelectorAll('input')].find(function(i){return i.offsetParent!==null});
-if(!input)return;
-var v=input.value.trim();
-var ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^(\+256|256|0)\d{9}$/.test(v.replace(/[\s-]/g,''));
-err.style.display=ok?'none':'block';
-},200);
-</script>
-<script>
-document.addEventListener('click',function(e){
-var t=e.target;
-if(!t.textContent||!t.textContent.includes('Comment'))return;
-var card=t.closest('.card');
-if(!card)return;
-var box=card.querySelector('.pipoCommentBox');
-if(box){box.querySelector('input').focus();return}
-box=document.createElement('div');
-box.className='pipoCommentBox';
-box.style.cssText='display:flex;gap:8px;margin-top:12px';
-box.innerHTML='<input placeholder="Write a comment..." style="flex:1;padding:12px;border-radius:20px;border:1px solid #00a651"><button style="background:#00a651;color:#fff;border:0;border-radius:20px;padding:0 18px;font-weight:bold">Send</button>';
-card.appendChild(box);
-var input=box.querySelector('input');
-input.focus();
-box.querySelector('button').onclick=function(){
-if(!input.value.trim())return;
-var c=document.createElement('p');
-c.textContent='💬 '+input.value.trim();
-c.style.cssText='background:#eafff1;padding:10px;border-radius:12px';
-card.appendChild(c);
-input.value='';
-};
-});
-</script><script>
-setInterval(function(){
-document.querySelectorAll('button,span,div').forEach(function(x){
-if(x.children.length==0&&x.textContent.trim().includes('Share'))x.style.display='none';
-});
-},300);
-document.addEventListener('click',function(e){
-var t=e.target;
-if(!t.textContent||!t.textContent.includes('Like'))return;
-if(t.dataset.liked){
-t.dataset.liked='';
-t.textContent='🤍 Like';
-}else{
-t.dataset.liked='1';
-t.textContent='❤️ 1 Like';
-}
-},true);
-</script>
-<style>
-.pipoCommentBox{direction:ltr!important}
-.pipoCommentBox input{width:68%!important;flex:none!important;direction:ltr!important;text-align:left!important}
-.pipoCommentBox button{width:28%!important;flex:none!important}
-</style>
-<script>
-document.addEventListener('click',function(e){
-var t=e.target;
-if(!t.textContent||!t.textContent.includes('Like'))return;
-e.preventDefault();
-e.stopPropagation();
-e.stopImmediatePropagation();
-if(t.dataset.liked2){
-t.dataset.liked2='';
-t.textContent='🤍 Like';
-}else{
-t.dataset.liked2='1';
-t.textContent='❤️ 1 Like';
-}
-},true);
-</script>
-<script>
-document.addEventListener('click',function(e){
-var t=e.target;
-if(t.textContent.trim()!='Post')return;
-var file=document.querySelector('input[type=file]');
-if(!file||!file.files[0])return;
-e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-var caption=document.querySelector('input[placeholder*="mind"]');
-var reader=new FileReader();
-reader.onload=function(){
-var card=document.createElement('div');
-card.className='card';
-card.innerHTML='<h3>Shaban Ndita</h3><p>'+(caption?caption.value:'')+'</p><img src="'+reader.result+'" style="width:100%;border-radius:16px;margin:10px 0"><div><span>🤍 Like</span> &nbsp;&nbsp; <span>💬 Comment</span></div>';
-var composer=file.closest('.card');
-composer.parentNode.insertBefore(card,composer.nextSibling);
-if(caption)caption.value='';
-file.value='';
-};
-reader.readAsDataURL(file.files[0]);
-},true);
-</script>
-<script>
-setInterval(function(){
-var posts=0;
-document.querySelectorAll('.card').forEach(function(c){
-if(c.textContent.includes('Like')&&c.textContent.includes('Comment'))posts++;
-});
-var following=0;
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('Following'))following++;
-});
-document.querySelectorAll('*').forEach(function(x){
-if(x.children.length)return;
-if(x.textContent.trim()=='Posts'&&x.parentElement){
-var n=x.parentElement.querySelector('b,strong,h2,h3');
-if(n)n.textContent=posts;
-}
-if(x.textContent.trim()=='Following'&&x.parentElement){
-var n2=x.parentElement.querySelector('b,strong,h2,h3');
-if(n2)n2.textContent=following;
-}
-});
-},500);
-</script>
-<script>
-setInterval(function(){
-var posts=0,following=0;
-document.querySelectorAll('.card').forEach(function(c){
-if(c.textContent.includes('Like')&&c.textContent.includes('Comment'))posts++;
-});
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('Following'))following++;
-});
-document.querySelectorAll('div').forEach(function(d){
-var t=d.textContent.trim();
-if(t.length>25)return;
-var n=d.querySelector('b,strong,h2,h3');
-if(!n)return;
-if(t.includes('Posts'))n.textContent=posts;
-if(t.includes('Following'))n.textContent=following;
-});
-},500);
-</script>
-<script>
-setInterval(function(){
-var edit=null;
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('Edit profile'))edit=b;
-});
-if(!edit||!edit.offsetParent)return;
-var profileCard=edit.closest('.card');
-var box=document.getElementById('myPosts');
-if(!box){
-box=document.createElement('div');
-box.id='myPosts';
-profileCard.parentNode.insertBefore(box,profileCard.nextSibling);
-}
-var html='<h3 style="color:#008a3d;margin:16px">My Posts</h3>';
-document.querySelectorAll('.card').forEach(function(c){
-if(c==profileCard||box.contains(c))return;
-if(c.textContent.includes('Like')&&c.textContent.includes('Comment')){
-var clone=c.cloneNode(true);
-var cb=clone.querySelector('.pipoCommentBox');
-if(cb)cb.remove();
-html+=clone.outerHTML;
-}
-});
-if(box.innerHTML!=html)box.innerHTML=html;
-},800);
-</script><script>
-document.addEventListener('click',function(e){
-var d=e.target.closest('div');
-if(!d)return;
-var t=d.textContent.trim();
-if(t.length>25||!t.includes('Following'))return;
-var edit=null;
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('Edit profile'))edit=b;
-});
-if(!edit)return;
-var box=document.getElementById('followingList');
-if(!box){
-box=document.createElement('div');
-box.id='followingList';
-box.className='card';
-var pc=edit.closest('.card');
-pc.parentNode.insertBefore(box,pc.nextSibling);
-}
-var html='<h3 style="color:#008a3d">Following</h3>';
-var found=0;
-document.querySelectorAll('button').forEach(function(b){
-if(!b.textContent.includes('Following'))return;
-var card=b.closest('.card');
-if(!card)return;
-var name=card.querySelector('h3,h2,b');
-if(name){html+='<p>👤 <b>'+name.textContent+'</b></p>';found++;}
-});
-if(!found)html+='<p>You are not following anyone yet</p>';
-box.innerHTML=html;
-box.scrollIntoView();
-});
-</script>
+function drawPosts(){let list=posts.filter(p=>!onlyFollowing||followed.has(p.name));
+document.getElementById('posts').innerHTML=list.length?list.map(p=>{
+let i=posts.indexOf(p);return `<div class="card">
+<div class="row" style="margin:0"><div class="avatar" onclick="viewProfile('${p.name}')">${p.name[0]}</div>
+<div class="name" onclick="viewProfile('${p.name}')">${p.name}</div>
+<button class="dots" onclick="menu${i}.style.display=menu${i}.style.display=='block'?'none':'block'">⋮</button></div>
+<div class="menu" id="menu${i}">
+<button onclick="alert('🚩 Reported. Thank you')">🚩 Report</button>
+<button onclick="downloadImg('${p.imgs[0]}')">⬇️ Download image</button>
+${p.name==me?`<button onclick="delPost(${i})">🗑️ Delete my post</button>`:''}</div>
+<p style="margin-top:10px">${p.text}</p>
+<div class="photos ${p.imgs.length==1?'one':''}">${p.imgs.map(s=>`<img src="${s}">`).join('')}</div>
+<div class="actions">
+<button onclick="likePost(${i})">${p.liked?'❤️':'🤍'} ${p.likes}</button>
+<button>💬 ${p.comments.length}</button></div>
+${p.comments.map(c=>`<p style="margin-top:7px">💬 ${c}</p>`).join('')}
+<div class="row"><input id="c${i}" placeholder="Comment...">
+<button class="green" onclick="commentPost(${i})">➤</button></div></div>`}).join('')
+:'<div class="card">👥 Follow people in PIPO first</div>'}
+
+function likePost(i){if(posts[i].liked)return alert('You liked already ❤️');
+posts[i].liked=true;posts[i].likes++;drawPosts()}
+function commentPost(i){let v=document.getElementById('c'+i).value.trim();if(!v)return;
+if(posts[i].myComments>=4)return alert('Only 4 comments on this post');
+posts[i].myComments++;posts[i].comments.push(me+': '+v);drawPosts()}
+function delPost(i){if(confirm('Delete this post?')){posts.splice(i,1);drawPosts()}}
+function downloadImg(s){let a=document.createElement('a');a.href=s;a.download='pipo.jpg';a.click()}
+
+function drawPeople(){peopleBox()}
+function peopleBox(){document.getElementById('people').innerHTML=people.map(n=>`
+<div class="card"><div class="row" style="margin:0">
+<div class="avatar" onclick="viewProfile('${n}')">${n[0]}</div>
+<div class="name" onclick="viewProfile('${n}')">${n}<div class="online">● online</div></div>
+<button class="green" style="margin-left:auto" onclick="follow('${n}')">
+${followed.has(n)?'Following ✓':'Follow +'}</button></div></div>`).join('')}
+function follow(n){followed.has(n)?followed.delete(n):followed.add(n);peopleBox();drawPosts()}
+function viewProfile(n){alert('👤 '+n+'\nProfile page coming');}
+
+function drawChats(){document.getElementById('chats').innerHTML=people.map(n=>`
+<div class="card" onclick="openChat('${n}')"><div class="row" style="margin:0">
+<div class="avatar">${n[0]}</div><div><b>${n}</b><div class="online">● online</div></div>
+<span style="margin-left:auto;font-size:25px">💬</span></div></div>`).join('')}
+function openChat(n){thread.innerHTML=`<div class="card"><b onclick="viewProfile('${n}')">👤 ${n}</b>
+<span class="online"> ● online</span><div id="msgs"><div class="msg">Hello 👋</div></div>
+<div class="row"><input id="chatText" placeholder="Message...">
+<button class="green" onclick="sendMsg()">➤</button></div></div>`;
+thread.scrollIntoView()}
+function sendMsg(){if(!chatText.value.trim())return;
+msgs.innerHTML+=`<div class="msg mine">${chatText.value}</div>`;chatText.value=''}
+
+function drawProfile(){counts.textContent=posts.filter(p=>p.name==me).length+
+' posts   •   '+followed.size+' following';
+myPosts.innerHTML=posts.filter(p=>p.name==me).map(p=>
+`<div class="card"><p>${p.text}</p><div class="photos ${p.imgs.length==1?'one':''}">
+${p.imgs.map(s=>`<img src="${s}">`).join('')}</div></div>`).join('')}
+function searchPipo(){let q=prompt('🔍 Search person');if(!q)return;
+let f=people.find(n=>n.toLowerCase().includes(q.toLowerCase()));
+alert(f?'👤 '+f:'Not found')}
+function settings(){let n=prompt('⚙️ Your name\nALL CAPITAL or all small, no mixing',me);if(!n)return;
+if(n!==n.toUpperCase()&&n!==n.toLowerCase())return alert('No mixing capital and small letters');
+me=n;myName.textContent=n;alert('Saved ✓')}
+drawPosts();
+</script></body></html>
